@@ -126,6 +126,58 @@ GUIDES = [
         blurb="The largest set here at 1,078 pieces, with stars, planets, a rocket and an astronaut.",
         pts=["1078 pieces","Stars, planets, rocket, astronaut","Covers a large ceiling"]),
   ]),
+ dict(slug="stem-robot-building-kits-for-kids", board="Kids Science Experiment Kits",
+  title="STEM Robot Building Kits for Kids Ages 8 to 12: 5 Picks",
+  h1="STEM Robot Building Kits for Kids",
+  kicker="CODING GIFTS", cover_line="Build it, then code it",
+  desc="Five STEM robot kits for kids ages 8 to 12 that combine building with app or block coding.",
+  intro="A robot kit gives kids two projects in one: first they build it, then they program it. These five are listed for ages 8 and up, with app control, block coding or both.",
+  how=[("Piece count","Around 500 to 750 pieces is a weekend build for ages 8 to 12. Bigger counts suit older kids."),
+       ("Coding method","App and remote control is the easiest start. Scratch or Arduino support lets kids keep learning later."),
+       ("Batteries","Most kits are rechargeable. Check whether a charger is included before gifting.")],
+  items=[
+   dict(asin="B083B82JZ7", sh="Apitor 6-in-1 Robot Kit", name="Apitor STEM Coding Robot Toy, 6-in-1, 480 Blocks", age="Ages 7 to 12",
+        blurb="A 6-in-1 building kit with 480 blocks, app remote control and block coding.",
+        pts=["480 blocks, 6 models","App remote control","Block coding"]),
+   dict(asin="B0GF1W79N3", sh="HPROMOT 757-Piece Robot Kit", name="HPROMOT STEM Robot Building Kit, 757 Pieces, 5-in-1", age="Ages 8 to 16",
+        blurb="A 757-piece 5-in-1 robot with app and remote control, listed with 4 control modes.",
+        pts=["757 pieces, 5 models","4 control modes","App and remote"]),
+   dict(asin="B08HM4ZVQS", sh="OKK 635-Piece Robot Kit", name="OKK Robot Building Kit, 635 Pieces", age="Ages 8 to 14",
+        blurb="A 635-piece robot with a rechargeable battery and 5 app modes for creative programming.",
+        pts=["635 pieces","Rechargeable battery","5 app modes"]),
+   dict(asin="B0DLJZLQXH", sh="635-Piece App Robot Toy", name="STEM Robot Building Toy, 635 Pieces, App and Remote", age="Ages 8 to 12",
+        blurb="A 635-piece robot listed with app and remote control and a rechargeable battery.",
+        pts=["635 pieces","App and remote control","Rechargeable"]),
+   dict(asin="B00SK5RUQY", sh="Makeblock mBot Coding Robot", name="Makeblock mBot STEM Coding Robot", age="Ages 8 to 12",
+        blurb="A coding robot listed for learning with Scratch and Arduino, a step up for kids who want real programming.",
+        pts=["Scratch and Arduino","Learn to code","Ages 8 and up"]),
+  ]),
+ dict(slug="star-projectors-and-moon-lamps-for-kids", board="Space Gifts by Age",
+  title="Star Projectors and Moon Lamps for Kids: 5 Space Night Lights",
+  h1="Star Projectors and Moon Lamps",
+  kicker="NIGHT LIGHT GIFTS", cover_line="Bring the night sky indoors",
+  desc="Five star projectors and moon lamps for kids' bedrooms, from a moon lamp to 13-scene galaxy projectors.",
+  intro="A star projector or moon lamp turns a bedroom into a small planetarium. These five suit different budgets and room sizes, from a desk moon lamp to a ceiling projector.",
+  how=[("Projector or lamp","A projector fills a whole ceiling. A moon lamp is a smaller glowing object for a desk or shelf."),
+       ("Timer and remote","An auto-off timer and a remote mean kids can start it at bedtime without getting up."),
+       ("Power","Check whether the listing is USB, plug-in or rechargeable for the place you plan to use it.")],
+  items=[
+   dict(asin="B086LFS3VQ", sh="Galaxy Moon Lamp, 16 Colors", name="Mind-Glowing Galaxy Moon Lamp, 16 Colors", age="Kids and teens",
+        blurb="A 4.7 inch moon lamp with 16 colors, touch and remote control, dimming and an auto-off timer.",
+        pts=["16 colors","Touch and remote control","Auto-off timer"]),
+   dict(asin="B09FL6YR9L", sh="Astronaut Star Projector", name="Star Projector Galaxy Night Light, Astronaut", age="Kids",
+        blurb="An astronaut-shaped galaxy projector with a timer and remote, listed for kids' room decor.",
+        pts=["Astronaut design","Timer and remote","Nebula ceiling light"]),
+   dict(asin="B0D6W3K8C9", sh="13-Scene Galaxy Projector", name="Galaxy Projector Night Light, 13-in-1", age="Kids and teens",
+        blurb="A planetarium-style projector with 13 space scenes, 360-degree rotation, focus and a timer.",
+        pts=["13 space scenes","360-degree rotation","Focus and timer"]),
+   dict(asin="B0H8XJKNJW", sh="2-in-1 USB Galaxy Projector", name="Galaxy Projector Night Light, 2-in-1 USB", age="Kids",
+        blurb="A USB projector with 3 interchangeable films, Saturn, Moon and Galaxy, and adjustable brightness.",
+        pts=["3 projection films","Saturn, Moon, Galaxy","Adjustable brightness"]),
+   dict(asin="B09TZRH852", sh="Star and Moon Night Light", name="Star Projector Night Light, Stars and Moon", age="Ages 3 to 9",
+        blurb="A star and moon projection lamp listed for kids ages 3 to 9 to fall asleep to.",
+        pts=["Stars and moon projection","Kids bedroom","Ages 3 to 9"]),
+  ])
 ]
 
 CSS = """
@@ -159,24 +211,35 @@ def page(title, desc, body, path, extra_head=""):
 <div class="w"><footer>&copy; 2026 {NAME}. Independent gift ideas for kids who love space and science. Product details come from each listing and can change; check the listing before you buy. <a href="/about.html">About and disclosure</a></footer></div>
 </body></html>"""
 
+PALETTES = [((15,27,61),(40,62,121),(242,179,61),(70,120,210)),
+            ((38,16,58),(90,40,120),(255,140,170),(120,90,220)),
+            ((10,48,56),(20,100,110),(255,200,80),(60,170,160)),
+            ((52,22,22),(120,50,50),(255,190,90),(220,110,90))]
+
+def short(n, lim=34):
+    n = n.split("|")[0].split(":")[0].replace("(", "").replace(")", "").strip()
+    if len(n) <= lim: return n
+    return n[:lim].rsplit(" ", 1)[0]
+
 def cover(g, path):
     W, H = 1000, 1500
-    im = Image.new("RGB", (W, H), (15, 27, 61))
+    top, bot, accent, planet = PALETTES[sum(map(ord, g["slug"])) % len(PALETTES)]
+    im = Image.new("RGB", (W, H), top)
     d = ImageDraw.Draw(im)
     for y in range(H):
         t = y / H
-        d.line([(0, y), (W, y)], fill=(int(15 + 25 * t), int(27 + 35 * t), int(61 + 60 * t)))
+        d.line([(0, y), (W, y)], fill=tuple(int(top[i] + (bot[i] - top[i]) * t) for i in range(3)))
     rnd = random.Random(g["slug"])
     for _ in range(90):
         x, y, r = rnd.randint(0, W), rnd.randint(0, H), rnd.choice([1, 1, 2, 3])
+        if 60 < x < 940 and 180 < y < 1040: continue
         d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255))
-    # planet motif
-    d.ellipse([560, 1000, 1160, 1600], fill=(242, 179, 61))
-    d.ellipse([620, 1060, 1100, 1540], fill=(230, 150, 60))
-    d.ellipse([-120, 1150, 330, 1600], fill=(70, 120, 210))
+    d.ellipse([620, 1150, 1180, 1710], fill=accent)
+    d.ellipse([680, 1210, 1120, 1650], fill=tuple(int(c * 0.85) for c in accent))
+    d.ellipse([-160, 1250, 260, 1670], fill=planet)
     f = lambda s: ImageFont.truetype(FONT, s)
-    d.rounded_rectangle([70, 90, 70 + 40 + d.textlength(g["kicker"], font=f(36)), 160], 35, fill=(242, 179, 61))
-    d.text((90, 103), g["kicker"], font=f(36), fill=(15, 27, 61))
+    d.rounded_rectangle([70, 80, 70 + 40 + d.textlength(g["kicker"], font=f(34)), 146], 33, fill=accent)
+    d.text((90, 93), g["kicker"], font=f(34), fill=top)
     def wrap(text, font, maxw):
         words, lines, cur = text.split(), [], ""
         for w in words:
@@ -184,13 +247,25 @@ def cover(g, path):
             if d.textlength(t, font=font) <= maxw: cur = t
             else: lines.append(cur); cur = w
         lines.append(cur); return lines
-    y = 230
-    for line in wrap(g["h1"], f(96), 860):
-        d.text((70, y), line, font=f(96), fill=(255, 255, 255)); y += 112
-    y += 20
-    for line in wrap(g["cover_line"], f(46), 860):
-        d.text((70, y), line, font=f(46), fill=(190, 205, 240)); y += 60
-    d.text((70, 1390), "palebluelab.github.io", font=f(36), fill=(242, 179, 61))
+    y = 200
+    for line in wrap(g["h1"], f(88), 860):
+        d.text((70, y), line, font=f(88), fill=(255, 255, 255)); y += 100
+    y += 10
+    for line in wrap(g["cover_line"], f(42), 860):
+        d.text((70, y), line, font=f(42), fill=(200, 212, 245)); y += 54
+    y += 40
+    # numbered list of the picks (typographic list format)
+    n = len(g["items"])
+    d.text((70, y), f"{n} PICKS INSIDE", font=f(34), fill=accent); y += 66
+    for i, it in enumerate(g["items"], 1):
+        d.ellipse([70, y, 134, y + 64], fill=accent)
+        num = str(i); tw = d.textlength(num, font=f(38))
+        d.text((102 - tw / 2, y + 10), num, font=f(38), fill=top)
+        d.text((158, y + 12), it.get("sh") or short(it["name"]), font=f(38), fill=(255, 255, 255))
+        y += 86
+    d.rounded_rectangle([70, 1340, 70 + 40 + d.textlength("Tap to see all picks", font=f(36)), 1408], 34, outline=accent, width=4)
+    d.text((90, 1353), "Tap to see all picks", font=f(36), fill=accent)
+    d.text((70, 1440), "palebluelab.github.io", font=f(30), fill=(200, 212, 245))
     im.save(path, optimize=True)
 
 def build():
