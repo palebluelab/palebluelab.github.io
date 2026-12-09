@@ -25,6 +25,16 @@ PINS = [
       pts=["Astronaut design", "Timer and remote", "Nebula ceiling light"], pal=0),
  dict(id="p10", head="First Binoculars for Little Explorers", sub="Bird watching, hiking and camping", name="Kids Binoculars Shockproof 8 x 21",
       pts=["8x21 magnification", "Shockproof", "Ages 3 to 12"], pal=2),
+ dict(id="p11", head="Space Gift for Kids Who Love Stars", sub="13 space scenes on the ceiling", name="Galaxy Projector Night Light, 13-in-1",
+      pts=["13 space scenes", "360 degree rotation", "Focus and timer"], pal=1),
+ dict(id="p12", head="Christmas Gift for Kids Who Love Science", sub="150+ experiments in one kit", name="Butterfly EduFields Science Kit",
+      pts=["150+ experiments", "Volcano and chemistry", "Ages 8 to 14"], pal=3),
+ dict(id="p13", head="Solar System Gift for Space Fans", sub="Build all 8 planets with light", name="CUBIMANA Solar System Building Set",
+      pts=["775 pieces", "8 planets and a rocket", "Rotating, with light"], pal=0),
+ dict(id="p14", head="Watch the Geminids: 3 Easy Tips", sub="Peak night: December 13 to 14", name="Meteor shower night checklist", tag="STARGAZING TIP", cta="Tap for a red flashlight",
+      pts=["Find a dark spot", "Give eyes 20 minutes", "Use red light, not white"], pal=2),
+ dict(id="p15", head="3 Tips for Growing Crystals", sub="Patience makes bigger crystals", name="Crystal growing at home", tag="SCIENCE TIP", cta="Tap for a crystal kit",
+      pts=["Follow every kit step", "Do not move the jar", "Check it once a day"], pal=1),
 ]
 PALETTES = [((15,27,61),(40,62,121),(242,179,61),(70,120,210)),
             ((38,16,58),(90,40,120),(255,140,170),(120,90,220)),
@@ -49,8 +59,8 @@ def make(p):
             if d.textlength(q, font=font) <= mw: c = q
             else: ls.append(c); c = w
         ls.append(c); return ls
-    d.rounded_rectangle([70, 80, 70 + 40 + d.textlength("GIFT IDEA", font=f(34)), 146], 33, fill=acc)
-    d.text((90, 93), "GIFT IDEA", font=f(34), fill=top)
+    d.rounded_rectangle([70, 80, 70 + 40 + d.textlength(p.get("tag","GIFT IDEA"), font=f(34)), 146], 33, fill=acc)
+    d.text((90, 93), p.get("tag","GIFT IDEA"), font=f(34), fill=top)
     y = 200
     for l in wrap(p["head"], f(92), 860): d.text((70, y), l, font=f(92), fill=(255, 255, 255)); y += 106
     y += 10
@@ -66,7 +76,7 @@ def make(p):
         d.ellipse([110, yy + 12, 150, yy + 52], fill=acc)
         d.text((176, yy + 6), t, font=f(46), fill=top); yy += 110
     cy = y + bh + 60
-    lab = "Tap to see it on Amazon"
+    lab = p.get("cta","Tap to see it on Amazon")
     d.rounded_rectangle([70, cy, 70 + 60 + d.textlength(lab, font=f(40)), cy + 90], 45, fill=acc)
     d.text((100, cy + 20), lab, font=f(40), fill=top)
     d.text((70, 1440), "palebluelab.github.io", font=f(30), fill=(200, 212, 245))
