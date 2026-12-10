@@ -12,7 +12,7 @@ NAME = "Pale Blue Lab"
 PIN_VERIFY = os.environ.get("PIN_VERIFY", "0198e812382db619c57810aef359dbc6")  # Pinterest claim tag
 ROOT = os.path.dirname(os.path.abspath(__file__))
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-TODAY = datetime.date(2026, 12, 9)
+TODAY = datetime.date(2026, 12, 10)
 
 def link(asin):
     return f"https://www.amazon.com/dp/{asin}?tag={TAG}"
@@ -377,6 +377,59 @@ GUIDES = [
    dict(asin="0961320753", sh="The Night Sky Star Finder", name="The Night Sky 30-40 (Large; North Latitude)", age="Beginners",
         blurb="A large star finder for northern latitudes 30 to 40 degrees.",
         pts=["Large size","North latitude 30 to 40","Star finder"]),
+  ]),
+
+ dict(slug="space-toys-and-gifts-for-kids-ages-3-to-7", board="Space Gifts by Age",
+  title="Space Toys and Gifts for Kids Ages 3 to 7: 5 Picks",
+  h1="Space Gifts for Kids Ages 3 to 7",
+  kicker="SPACE GIFTS BY AGE", cover_line="Rockets, shuttles and first space books",
+  desc="Five space gift ideas for little kids ages 3 to 7: rocket and shuttle playsets, a moon sand kit, a first space book and a LEGO space shuttle.",
+  intro="Younger kids like space best when they can hold it. These five picks are listed for ages 3 and up, from pretend-play rocket ships to a first big book of space. Check the age on each listing before you order.",
+  how=[("Check the age range","Each listing states a minimum age. Small pieces matter for the youngest kids, so read the age note first."),
+       ("Mix play and learning","A rocket playset starts the story and a picture book answers the questions that follow."),
+       ("Think about storage","Playsets with astronauts and rovers have many parts. A bin keeps them together.")],
+  items=[
+   dict(asin="B0GWCVBG18", sh="TOY Life Rocket Ship Playset", name="TOY Life Rocket Ship Playset with Astronauts and Rover, Space Toy, Kids 3-8", age="Ages 3 to 8",
+        blurb="A rocket ship playset listed as opening into a command center, hovercraft and scooter, for STEM pretend play.",
+        pts=["Includes astronauts and rover","Opens into a command center","Listed for kids 3-8"]),
+   dict(asin="B0BZ45LB26", sh="TOY Life Space Shuttle", name="TOY Life Space Shuttle Toy with Light and Sound, 2 Astronauts, Kids Ages 3+", age="Ages 3+",
+        blurb="A space shuttle toy listed with light and sound, two astronauts, detachable parts and rolling wheels.",
+        pts=["Light and sound","2 astronauts","Detachable parts and rolling wheels"]),
+   dict(asin="B0FP3TS7DY", sh="NASA Moon Sand Play Kit", name="NASA Moon Sand Sensory Play Kit with Tray and Space Molds for Kids", age="Young kids",
+        blurb="A sensory kit with 1.5 lbs of moldable sand, space molds, an astronaut figure, a tray and a shovel.",
+        pts=["1.5 lbs of moldable sand","Space molds and astronaut figure","Play tray and shovel"]),
+   dict(asin="1426310145", sh="NatGeo First Big Book of Space", name="National Geographic Little Kids First Big Book of Space", age="Little kids",
+        blurb="A first space book for little kids from National Geographic.",
+        pts=["National Geographic","Made for little kids","Space basics"]),
+   dict(asin="B0BLJ4FDT4", sh="LEGO Creator 3-in-1 Space Shuttle", name="LEGO Creator 3 in 1 Space Shuttle Toys, Ages 6+, Option to Build 2 Spaceships or Astronaut, 31134", age="Ages 6+",
+        blurb="A LEGO set listed as a 3-in-1 build: a space shuttle, a second spaceship or an astronaut.",
+        pts=["3-in-1 build","Ages 6+","Set 31134"]),
+  ]),
+ dict(slug="rocket-launcher-toys-for-kids-ages-8-to-12", board="Space Gifts by Age",
+  title="Rocket Launcher Toys and Rocket Kits for Kids Ages 8 to 12: 5 Picks",
+  h1="Rocket Launchers and Rocket Kits for Kids",
+  kicker="SPACE GIFTS BY AGE", cover_line="Launch, build and fly",
+  desc="Five rocket gift ideas for kids ages 8 to 12: motorized and air-powered rocket launchers, a glow-in-the-dark launcher, a flying rocket model kit and a LEGO Technic NASA rocket.",
+  intro="Older kids want a rocket that really goes up. These five picks range from foam-tipped air rockets to a build-and-launch model kit and a LEGO Technic NASA rocket. Always read the age and safety notes on each listing.",
+  how=[("Air or motor","Air-powered rockets use foam tips and a stomp or pump. Motorized launchers use a rechargeable motor."),
+       ("Launch outside","Use an open yard or park, away from trees, roads and power lines."),
+       ("Build or launch","Model kits and LEGO sets are a quieter build-it-yourself gift for indoor days.")],
+  items=[
+   dict(asin="B09FCK7YB3", sh="NatGeo Motorized Rocket Launcher", name="National Geographic Motorized Rocket Launcher for Kids Ages 8-12, Launches Up to 200 Feet", age="Ages 8 to 12",
+        blurb="A motorized launcher listed with a rechargeable motor, 3 flight settings and a helicopter landing, for launches up to 200 feet.",
+        pts=["Launches up to 200 feet","Rechargeable motor","3 flight settings"]),
+   dict(asin="B07PM8J9GJ", sh="NatGeo LED Air Rocket Launcher", name="National Geographic LED Air Rocket Launcher Toy for Kids Ages 8-12", age="Ages 8 to 12",
+        blurb="An air-powered launcher listed with foam-tipped rockets and a light-up rocket, for launches up to 100 feet.",
+        pts=["Launches up to 100 feet","Foam-tipped rockets","Light-up rocket"]),
+   dict(asin="B0D1TJL7X9", sh="NatGeo Glow Air Rocket Launcher", name="National Geographic Glow in the Dark Air Rocket Launcher Toy for Kids 8-12", age="Ages 8 to 12",
+        blurb="An air rocket launcher listed with glow-in-the-dark foam rockets and an adjustable base.",
+        pts=["Glow-in-the-dark rockets","Launches up to 100 feet","Adjustable base"]),
+   dict(asin="B002VLP67S", sh="Estes Tandem X Rocket Kit", name="Estes 1469 Tandem X Rocket-Building Kit, Beginner Flying-Rocket Model Kit for Ages 10+", age="Ages 10+",
+        blurb="A beginner flying-rocket model kit listed with a launch pad and controller.",
+        pts=["Beginner flying-rocket kit","Includes launch pad and controller","Ages 10+"]),
+   dict(asin="B0FMS8BW3K", sh="LEGO Technic NASA Artemis SLS", name="LEGO Technic NASA Artemis Space Launch System Rocket 42221, Ages 9+, 632 Pieces", age="Ages 9+",
+        blurb="A LEGO Technic NASA rocket listed with working 3-stage functions and 632 pieces.",
+        pts=["632 pieces","Working 3-stage functions","Ages 9+"]),
   ]),
 ]
 
