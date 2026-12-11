@@ -12,7 +12,7 @@ NAME = "Pale Blue Lab"
 PIN_VERIFY = os.environ.get("PIN_VERIFY", "0198e812382db619c57810aef359dbc6")  # Pinterest claim tag
 ROOT = os.path.dirname(os.path.abspath(__file__))
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-TODAY = datetime.date(2026, 12, 10)
+TODAY = datetime.date(2026, 12, 11)
 
 def link(asin):
     return f"https://www.amazon.com/dp/{asin}?tag={TAG}"
@@ -430,6 +430,32 @@ GUIDES = [
    dict(asin="B0FMS8BW3K", sh="LEGO Technic NASA Artemis SLS", name="LEGO Technic NASA Artemis Space Launch System Rocket 42221, Ages 9+, 632 Pieces", age="Ages 9+",
         blurb="A LEGO Technic NASA rocket listed with working 3-stage functions and 632 pieces.",
         pts=["632 pieces","Working 3-stage functions","Ages 9+"]),
+  ]),
+ dict(slug="microscopes-for-kids-beginner-science-kits", board="Kids Science Experiment Kits",
+  title="Best Microscopes for Kids: 5 Beginner Microscope Kits With Slides",
+  h1="Microscopes for Kids: 5 Beginner Kits",
+  kicker="KIDS SCIENCE KITS", cover_line="See the tiny world up close",
+  desc="Five beginner microscope kits for kids, from a National Geographic 400x microscope to dual-LED and 1200x kits with prepared slides, a carrying case and a phone holder.",
+  intro="A microscope is a gift that keeps going: kids look at hair, leaves, salt and pond water, then ask for more slides. These five kits come with prepared and blank slides and are listed for ages 5 to 12. Read the age notes and magnification claims on each listing.",
+  how=[("Magnification","Higher numbers are not always clearer. 400x to 640x is plenty for a first microscope."),
+       ("Slides and tools","Look for prepared slides, blank slides and simple tools so kids can make their own samples."),
+       ("Light","LED light means no mirror to adjust and works on cloudy days and at night.")],
+  items=[
+   dict(asin="B09ZDRP5DM", sh="NatGeo 400x Microscope", name="National Geographic Microscope for Kids with Up to 400x Magnification, Prepared and Blank Slides, Rock and Mineral Specimens, Ages 6+", age="Ages 6+",
+        blurb="A kids microscope listed with up to 400x magnification, prepared and blank slides and rock and mineral specimens.",
+        pts=["Up to 400x magnification","Prepared and blank slides","Rock and mineral specimens"]),
+   dict(asin="B01ICAU41E", sh="NatGeo Dual LED Microscope", name="National Geographic Dual LED Microscope Science Kit for Kids Ages 8-12, 10 Prepared Slides, 10 Blank Slides, 50+ Pieces", age="Ages 8 to 12",
+        blurb="A microscope kit listed with dual LED illumination, 10 prepared slides, 10 blank slides and 50+ pieces.",
+        pts=["Dual LED illumination","10 prepared and 10 blank slides","50+ pieces"]),
+   dict(asin="B0DSGB1HLS", sh="Wow in the World Microscope", name="Wow in The World Kids' Microscope & Biology Kit by Thames & Kosmos, Up to 720x Magnification, LED Illumination, Ages 6+", age="Ages 6+",
+        blurb="A beginner microscope and biology kit listed with up to 720x magnification, LED illumination and companion audio content.",
+        pts=["Up to 720x magnification","LED illumination","Companion audio content"]),
+   dict(asin="B09DVFG6JN", sh="Uarzt 58-Piece Microscope Kit", name="Uarzt 58-Piece Kids Microscope Kit with Carrying Case, Prepared Slides and Accessories, Ages 5-12", age="Ages 5 to 12",
+        blurb="A 58-piece kit listed with metal parts, a carrying case, prepared slides and accessories.",
+        pts=["58 pieces","Carrying case","Metal parts"]),
+   dict(asin="B0FL7FVRVX", sh="61-Piece Microscope Kit", name="Kids Microscope Kit with Blank and Prepared Slides, 61 PCS Science Kit 100X-1200X with LED Light, Phone Holder, Ages 6-12", age="Ages 6 to 12",
+        blurb="A 61-piece kit listed with 100X-1200X magnification, an LED light, a phone holder and a carrying box.",
+        pts=["100X-1200X magnification","LED light and phone holder","61 pieces"]),
   ]),
 ]
 
