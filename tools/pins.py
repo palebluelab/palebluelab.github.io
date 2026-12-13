@@ -45,6 +45,16 @@ PINS = [
       pts=["50 things to see", "Constellation focused", "Made for kids"], pal=2),
  dict(id="p26", head="Crack Open Real Geodes", sub="A rock kit with crystals inside", name="National Geographic Break Open 10 Geodes Kit",
       pts=["10 real geodes", "Safety goggles", "Ages 8 to 12"], pal=0),
+ dict(id="p27", head="Electronics Kit for Ages 8 and Up", sub="100+ snap-together projects", name="Snap Circuits Explorer SC-100",
+      pts=["100+ projects", "28 snap-together parts", "Full-color manual"], pal=2),
+ dict(id="p28", head="Solar System Floor Puzzle for Ages 3+", sub="48 big pieces, 3 x 2 feet", name="Melissa and Doug Solar System Jumbo Floor Puzzle",
+      pts=["48 large pieces", "Space scene", "Planet guide"], pal=1),
+ dict(id="p29", head="Space Game the Whole Family Wins Together", sub="A cooperative game for ages 7 and up", name="Peaceable Kingdom Space Escape",
+      pts=["Cooperative play", "From Pandemic's inventor", "Ages 7+"], pal=0),
+ dict(id="p30", head="Dinosaur Fossil Dig Kit for Ages 8 to 12", sub="Dig out a dino tooth replica", name="National Geographic Dinosaur Fossil Dig Kit",
+      pts=["Replica dinosaur tooth", "Excavation tools", "Full-color dino book"], pal=3),
+ dict(id="p31", head="LEGO Space Set: 3 Builds in 1 Box", sub="Drone, cyber mech or scooter", name="LEGO Creator 3 in 1 Cyber Drone 31111",
+      pts=["3 builds in one", "Space toy", "Ages 6+"], pal=1),
 ]
 PALETTES = [((15,27,61),(40,62,121),(242,179,61),(70,120,210)),
             ((38,16,58),(90,40,120),(255,140,170),(120,90,220)),
@@ -94,5 +104,8 @@ def make(p):
     d.text((70, 1440), "palebluelab.github.io", font=f(30), fill=(255, 255, 255))
     os.makedirs(f"{ROOT}/img/pins", exist_ok=True)
     im.save(f"{ROOT}/img/pins/{p['id']}.png", optimize=True)
-for p in PINS: make(p)
+import sys
+only = set(sys.argv[1:])  # pass pin ids to build only those (keeps older pin files unchanged)
+for p in PINS:
+    if not only or p["id"] in only: make(p)
 print("ok")

@@ -12,7 +12,8 @@ NAME = "Pale Blue Lab"
 PIN_VERIFY = os.environ.get("PIN_VERIFY", "0198e812382db619c57810aef359dbc6")  # Pinterest claim tag
 ROOT = os.path.dirname(os.path.abspath(__file__))
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-TODAY = datetime.date(2026, 12, 11)
+TODAY = datetime.date(2026, 12, 13)  # default for new guides; each guide keeps its own "checked" date
+OLD_DEFAULT = "2026-12-10"
 
 def link(asin):
     return f"https://www.amazon.com/dp/{asin}?tag={TAG}"
@@ -431,7 +432,7 @@ GUIDES = [
         blurb="A LEGO Technic NASA rocket listed with working 3-stage functions and 632 pieces.",
         pts=["632 pieces","Working 3-stage functions","Ages 9+"]),
   ]),
- dict(slug="microscopes-for-kids-beginner-science-kits", board="Kids Science Experiment Kits",
+ dict(slug="microscopes-for-kids-beginner-science-kits", checked="2026-12-11", board="Kids Science Experiment Kits",
   title="Best Microscopes for Kids: 5 Beginner Microscope Kits With Slides",
   h1="Microscopes for Kids: 5 Beginner Kits",
   kicker="KIDS SCIENCE KITS", cover_line="See the tiny world up close",
@@ -457,7 +458,7 @@ GUIDES = [
         blurb="A 61-piece kit listed with 100X-1200X magnification, an LED light, a phone holder and a carrying box.",
         pts=["100X-1200X magnification","LED light and phone holder","61 pieces"]),
   ]),
- dict(slug="crystal-growing-and-geode-kits-for-kids", board="Kids Science Experiment Kits",
+ dict(slug="crystal-growing-and-geode-kits-for-kids", checked="2026-12-11", board="Kids Science Experiment Kits",
   title="Crystal Growing Kits for Kids: 5 Crystal and Geode Science Kits",
   h1="Crystal Growing and Geode Kits for Kids",
   kicker="KIDS SCIENCE KITS", cover_line="Grow crystals, crack geodes",
@@ -483,7 +484,7 @@ GUIDES = [
         blurb="A geology kit listed with 10 real crystal geodes to break open and safety goggles.",
         pts=["10 real geodes","Safety goggles","Break your own geodes"]),
   ]),
- dict(slug="moon-gifts-for-kids-lamps-phases-and-globes", board="Space Gifts by Age",
+ dict(slug="moon-gifts-for-kids-lamps-phases-and-globes", checked="2026-12-11", board="Space Gifts by Age",
   title="Moon Gifts for Kids: 5 Moon Lamps, Phase Lights and Globes",
   h1="Moon Gifts for Kids Who Love the Night Sky",
   kicker="SPACE GIFTS", cover_line="Bring the Moon to their room",
@@ -509,7 +510,7 @@ GUIDES = [
         blurb="A 12 inch moon globe listed with over 3000 place names, craters, seas and mountain ranges, and an acrylic base.",
         pts=["12 inch diameter","Over 3000 place names","Acrylic base"]),
   ]),
- dict(slug="constellation-books-and-star-charts-for-kids", board="Illustrated Space Books",
+ dict(slug="constellation-books-and-star-charts-for-kids", checked="2026-12-11", board="Illustrated Space Books",
   title="Constellation Books for Kids: 5 Star Guides and Sky Charts",
   h1="Constellation Books and Star Charts for Kids",
   kicker="SPACE BOOKS", cover_line="Learn the stars, one by one",
@@ -535,7 +536,7 @@ GUIDES = [
         blurb="Seasonal star charts listed for learning constellations and deep-sky objects, made for beginners.",
         pts=["Seasonal star charts","Constellations and deep sky","Beginner friendly"]),
   ]),
- dict(slug="space-stocking-stuffers-for-kids", board="Space Gifts by Age",
+ dict(slug="space-stocking-stuffers-for-kids", checked="2026-12-11", board="Space Gifts by Age",
   title="Space Stocking Stuffers for Kids: 5 Small Space Gifts",
   h1="Space Stocking Stuffers for Kids",
   kicker="LAST-MINUTE GIFTS", cover_line="Small gifts, big space fun",
@@ -560,6 +561,136 @@ GUIDES = [
    dict(asin="0593435486", sh="Astronomy Activity Book", name="Astronomy Activity Book for Kids: 100+ Fun Ways to Learn About Space and Stargazing", age="Kids",
         blurb="An activity book with 100+ fun ways to learn about space and stargazing.",
         pts=["100+ activities","Learn about space","Stargazing ideas"]),
+  ]),
+ dict(slug="lego-space-sets-for-kids", checked="2026-12-13", board="Space Gifts by Age",
+  title="LEGO Space Sets for Kids: 5 Rover, Mech and Space Station Builds",
+  h1="LEGO Space Sets for Kids",
+  kicker="BUILDING GIFTS", cover_line="Rovers, mechs and a space station",
+  desc="Five LEGO space sets for kids: a Creator 3 in 1 Cyber Drone, a Technic NASA Mars Rover Perseverance build, the City Lunar Space Station, the Friends Mars Space Base and the Space Science Mech.",
+  intro="LEGO space sets give kids a model to build and a space scene to play with afterwards. This list runs from small add-on sets to a NASA-inspired space station with five astronauts, so you can match the gift to the builder's age and how big a project they want.",
+  how=[("Age on the box","LEGO prints an age on every set. Pick for the builder's age so the instructions are not too hard."),
+       ("Small or big build","Small sets take an evening. Bigger sets with several minifigures make a weekend project."),
+       ("Play or display","City and Friends sets are made for pretend play. Technic models are built to be shown off on a shelf.")],
+  items=[
+   dict(asin="B08HVYL9S6", sh="Creator 3 in 1 Cyber Drone", name="LEGO Creator 3 in 1 Cyber Drone Space Toy, 31111", age="Ages 6+",
+        blurb="A 3 in 1 space set that transforms from a drone into a cyber mech or a cyber scooter, listed for kids 6 and up.",
+        pts=["3 builds in one box","Drone, mech or scooter","Ages 6+"]),
+   dict(asin="B09JKVWKWM", sh="City Lunar Space Station", name="LEGO City Lunar Space Station, 60349", age="Kids",
+        blurb="A NASA-inspired space station model with a docking capsule, labs and 5 astronaut minifigures.",
+        pts=["NASA inspired","Docking capsule and labs","5 astronaut minifigures"]),
+   dict(asin="B0CGY8CS78", sh="Friends Mars Space Base", name="LEGO Friends Mars Space Base and Rocket Set, 42605", age="Ages 8+",
+        blurb="A pretend-play Mars base with a spaceship toy and 3 mini-dolls, listed for kids 8 and up who love tech and outer space.",
+        pts=["Mars base and rocket","3 mini-dolls","Ages 8+"]),
+   dict(asin="B0CR6JNJNC", sh="Technic NASA Mars Rover", name="LEGO Technic NASA Mars Rover Perseverance, 30682", age="Technic fans",
+        blurb="A LEGO Technic build of NASA's Mars rover Perseverance, set number 30682.",
+        pts=["LEGO Technic","NASA Mars Rover Perseverance","Set 30682"]),
+   dict(asin="B0FP9ZWGMS", sh="Space Science Mech", name="LEGO Space Science Mech, 30694", age="Kids",
+        blurb="A LEGO space science mech, set number 30694, to add a robot to a kid's space collection.",
+        pts=["Space science mech","Set 30694","Adds to a space collection"]),
+  ]),
+ dict(slug="electronics-and-circuit-kits-for-kids", checked="2026-12-13", board="Kids Science Experiment Kits",
+  title="Electronics and Circuit Kits for Kids: 5 Snap and Build STEM Picks",
+  h1="Electronics and Circuit Kits for Kids",
+  kicker="STEM GIFTS", cover_line="Build circuits, lights and a radio",
+  desc="Five electronics kits for kids ages 5 and up: Snap Circuits Beginner, Explorer and Radio, a National Geographic circuit kit with 120 projects and a space-themed circuit kit.",
+  intro="Circuit kits let kids build something that works, from a simple circuit to a real radio, and learn how electricity flows along the way. The three Snap Circuits sets use snap-together parts according to their listings. The picks start at age 5 and go up to kits for 8 and older.",
+  how=[("Project count","The number of projects shows how long a kit will last, from a beginner set to 120 projects."),
+       ("Age range","Beginner sets start at age 5. Kits for 8 and up have more parts and harder projects."),
+       ("Batteries","Electronics kits need power. Check the listing for the battery type and have them ready on gift day.")],
+  items=[
+   dict(asin="B011M0XXXM", sh="Snap Circuits Beginner", name="SNAP CIRCUITS Beginner SCB-20 STEM Electronics Toy", age="Ages 5 to 9",
+        blurb="A beginner-friendly set that introduces circuits through simple snap-together builds, listed for kids ages 5 to 9.",
+        pts=["Snap-together builds","Beginner friendly","Ages 5 to 9"]),
+   dict(asin="B00008BFZH", sh="Snap Circuits Explorer SC-100", name="SNAP CIRCUITS Explorer SC-100 STEM Electronics Kit", age="Ages 8+",
+        blurb="100+ projects built with 28 snap-together parts and a full-color project manual.",
+        pts=["100+ projects","28 snap-together parts","Full-color project manual"]),
+   dict(asin="B00MVBXC8I", sh="Snap Circuits Radio Kit", name="SNAP CIRCUITS STEM Radio Kit", age="Ages 8+",
+        blurb="Kids build a working electronic radio while learning basic circuitry and components.",
+        pts=["Build a working radio","Basic circuitry","Ages 8+"]),
+   dict(asin="B0D21N1453", sh="NatGeo 120-Project Circuit Kit", name="National Geographic Circuit Kit for Kids with 120 Electrical Projects", age="Kids",
+        blurb="A circuit board building kit listed with 120 electrical projects and electricity experiments.",
+        pts=["120 electrical projects","Circuit board building","Electricity experiments"]),
+   dict(asin="B0F65NF77K", sh="Klever Kits Space Circuits", name="JOVA Klever Kits Space Circuits, 50+ Projects", age="Ages 5 and up",
+        blurb="A space-themed electronics kit listed with 50+ projects and 46+ components.",
+        pts=["Space theme","50+ projects","46+ components"]),
+  ]),
+ dict(slug="solar-system-puzzles-for-kids", checked="2026-12-13", board="Planet & Solar System Models",
+  title="Solar System Puzzles for Kids: 5 Planet Puzzles from 48 to 540 Pieces",
+  h1="Solar System Puzzles for Kids",
+  kicker="SCREEN-FREE GIFTS", cover_line="Learn the planets piece by piece",
+  desc="Five solar system puzzles for kids: a Melissa and Doug jumbo floor puzzle, a 100-piece planet puzzle, a Ravensburger 200-piece puzzle, a round wooden Hape puzzle with an LED sun and a Ravensburger 3D planet set.",
+  intro="A planet puzzle is a quiet way to learn the order of the solar system. These five range from 48 big floor pieces for preschoolers to a 540-piece set of 9 3D planets, so there is one for every age in the family.",
+  how=[("Piece count","48 large pieces suits ages 3 and up. 100 to 200 pieces suits school-age kids."),
+       ("Floor or table","A floor puzzle is big enough for kids to build together on the rug. Smaller puzzles fit a table."),
+       ("2D or 3D","A 3D planet set becomes a display piece once it is finished.")],
+  items=[
+   dict(asin="B0FKPFHP5L", sh="Melissa & Doug Floor Puzzle", name="Melissa and Doug Solar System Jumbo Floor Puzzle, 48 Pieces", age="Ages 3+",
+        blurb="48 large pieces that make a 3 by 2 foot space scene, with a planet guide.",
+        pts=["48 large pieces","3 x 2 feet","Planet guide"]),
+   dict(asin="B0BGH7N4HN", sh="100-Piece Planet Puzzle", name="Solar System Space Kids Jigsaw Puzzle, 100 Pieces", age="Ages 4 to 8",
+        blurb="A 100-piece science puzzle with the 8 planets, listed for ages 4 to 8.",
+        pts=["100 pieces","8 planets","Ages 4 to 8"]),
+   dict(asin="B0014A7QO8", sh="Ravensburger 200 Pieces", name="Ravensburger Solar System Jigsaw Puzzle, 200 Pieces", age="Kids",
+        blurb="A 200-piece solar system puzzle with unique pieces, listed as FSC certified.",
+        pts=["200 unique pieces","FSC certified","Ravensburger"]),
+   dict(asin="B07M8JRB5G", sh="Hape Round Puzzle", name="Hape Round Solar System Puzzle with Glowing LED Sun", age="Kids",
+        blurb="A round solar system puzzle with solid wood pieces and a glowing LED sun.",
+        pts=["Round puzzle","Solid wood pieces","Glowing LED sun"]),
+   dict(asin="B079NPW2DZ", sh="Ravensburger 3D Planets", name="Ravensburger Solar System 3D Jigsaw Puzzle Set, 540 Pieces", age="Kids and adults",
+        blurb="A set of 9 3D planet puzzles with 540 pieces in total, listed with Easy Click technology.",
+        pts=["540 pieces","9 3D planets","Kids and adults"]),
+  ]),
+ dict(slug="space-board-games-for-family-game-night", checked="2026-12-13", board="Space Gifts by Age",
+  title="Space Board Games for Family Game Night: 5 Picks for Ages 3 to 14+",
+  h1="Space Board Games for Family Game Night",
+  kicker="FAMILY GIFTS", cover_line="Play your way across the galaxy",
+  desc="Five space games for families: Ravensburger Space Memory, Space Escape, Skillmatics Guess in 10 NASA Space, Blue Orange Planet and the Space Base dice game.",
+  intro="Winter break is a great time for game night. These five space games cover different ages, from a matching game for 3-year-olds to a strategy dice game for teens, so you can pick by who will be at the table.",
+  how=[("Age on the box","Pick for the youngest player who will play often."),
+       ("Cooperative or competitive","In a cooperative game the whole family wins or loses together, which helps with young kids."),
+       ("Game length","Short card games fit a school night. Longer strategy games suit weekends.")],
+  items=[
+   dict(asin="B07WJ312N2", sh="Ravensburger Space Memory", name="Ravensburger Space Memory Game", age="Ages 3+",
+        blurb="A cosmic matching game listed for building focus and memory, for kids ages 3 and up.",
+        pts=["Cosmic matching game","Focus and memory","Ages 3+"]),
+   dict(asin="B07QC4BSJ8", sh="Space Escape (Co-op)", name="Peaceable Kingdom Space Escape Cooperative Game", age="Ages 7+",
+        blurb="A cooperative strategy space adventure by the inventor of Pandemic, where players use teamwork to win.",
+        pts=["Cooperative","By the inventor of Pandemic","Ages 7+"]),
+   dict(asin="B0CQ7S8SB8", sh="Guess in 10: NASA Space", name="Skillmatics Guess in 10 NASA Space Card Game", age="Ages 8+",
+        blurb="An educational trivia card game about science and planets, made for screen-free family fun.",
+        pts=["Family trivia","Science and planets","Ages 8+"]),
+   dict(asin="B07N8FN8R1", sh="Blue Orange Planet", name="Blue Orange Games Planet Board Game", age="Ages 8+",
+        blurb="An award-winning 3D strategy board game for 2 to 4 players.",
+        pts=["3D board game","2 to 4 players","Ages 8+"]),
+   dict(asin="B0793MT3Y6", sh="Space Base Dice Game", name="Space Base Engine-Building Dice Game", age="Ages 14+",
+        blurb="A space exploration dice game for 2 to 5 players, about 60 minutes, that blends strategy and luck.",
+        pts=["2 to 5 players","About 60 minutes","Ages 14+"]),
+  ]),
+ dict(slug="fossil-dig-kits-for-kids", checked="2026-12-13", board="Kids Science Experiment Kits",
+  title="Fossil Dig Kits for Kids: 5 Dinosaur, Shark Tooth and Amber Digs",
+  h1="Fossil Dig Kits for Kids",
+  kicker="KIDS SCIENCE KITS", cover_line="Dig like a paleontologist",
+  desc="Five fossil dig kits for kids ages 5 to 12: a National Geographic dinosaur fossil dig, a real fossil dig kit, a shark tooth dig with a necklace, an amber bug dig and an ocean fossil dig with real shells.",
+  intro="A dig kit turns a block into a paleontology project: kids chip and brush until a fossil, a tooth or a shell appears. These five kits are listed for ages 5 to 12. Some include real specimens and some use replicas, and each listing says which.",
+  how=[("Real or replica","Some kits include real fossils and shells, others use replicas. Check the listing if that matters to you."),
+       ("Mess","Digging makes dust. Work on a tray or outside, and keep a damp cloth nearby."),
+       ("Something to keep","Kits with a book or a necklace give kids something to keep after the dig.")],
+  items=[
+   dict(asin="B09KT9CSNM", sh="NatGeo Dinosaur Fossil Dig", name="National Geographic Dinosaur Fossil Dig Kit with Dino Book", age="Ages 8 to 12",
+        blurb="A dig kit listed with a replica dinosaur tooth fossil, excavation tools and a full-color dino book.",
+        pts=["Replica dinosaur tooth","Excavation tools","Full-color dino book"]),
+   dict(asin="B0CJZ9RYM7", sh="Real Fossil Dig Kit", name="Real Fossil Dig Kit for Kids", age="Ages 8 to 12",
+        blurb="A fossil digging science kit listed with real fossils, for kids ages 8 to 12.",
+        pts=["Real fossils","Fossil digging STEM toy","Ages 8 to 12"]),
+   dict(asin="B0GKLT6MHN", sh="NatGeo Shark Tooth Dig", name="National Geographic Shark Tooth Fossil Dig Kit and Necklace", age="Kids",
+        blurb="A dig kit with replica shark teeth and fossils, excavation tools and a shark tooth necklace to make.",
+        pts=["Replica shark teeth","Make a necklace","Excavation tools"]),
+   dict(asin="B0BKGRL8JZ", sh="Amber Bug Dig Kit", name="Woumserta Amber Dig Kit with 8 Insect Specimens", age="Ages 5 to 12",
+        blurb="A bug-themed dig kit listed with 8 insect specimens for starting a bug collection.",
+        pts=["8 insect specimens","Bug collection","Ages 5 to 12"]),
+   dict(asin="B0CHFGK87J", sh="Ocean Fossil Dig Kit", name="PIBEX Ocean Fossil Dig Kit, 20+ Real Shells", age="Ages 6 to 12",
+        blurb="A sea life excavation kit listed with 20+ real shells and sea snails in a jumbo coral reef brick.",
+        pts=["20+ real shells","Jumbo coral reef brick","Ages 6 to 12"]),
   ]),
 ]
 
@@ -657,6 +788,7 @@ def build():
     os.makedirs(f"{ROOT}/feeds", exist_ok=True)
     cards = []
     for g in GUIDES:
+        day = datetime.date.fromisoformat(g.get("checked", OLD_DEFAULT))
         cover(g, f"{ROOT}/img/{g['slug']}.png")
         how = "".join(f"<dt>{html.escape(a)}</dt><dd>{html.escape(b)}</dd>" for a, b in g["how"])
         items = ""
@@ -669,14 +801,14 @@ def build():
 <p class="lead">{html.escape(g['intro'])}</p><img src="/img/{g['slug']}.png" alt="{html.escape(g['title'])}" width="400" style="border-radius:12px;max-width:100%">
 <h2>What to check before you buy</h2><dl class="how">{how}</dl>
 <h2>The picks</h2>{items}
-<p class="age">Last checked {TODAY.strftime('%B %d, %Y')}. Availability can change.</p>"""
+<p class="age">Last checked {day.strftime('%B %d, %Y')}. Availability can change.</p>"""
         open(f"{ROOT}/guides/{g['slug']}.html", "w").write(page(g["title"], g["desc"], body, f"/guides/{g['slug']}.html"))
         cards.append(f"""<div class="card"><a href="/guides/{g['slug']}.html"><img src="/img/{g['slug']}.png" alt="{html.escape(g['h1'])}"><div><h3>{html.escape(g['h1'])}</h3><span class="age">{len(g['items'])} picks</span></div></a></div>""")
         # RSS feed for this board
-        pub = TODAY.strftime("%a, %d %b %Y 09:00:00 +0000")
+        pub = day.strftime("%a, %d %b %Y 09:00:00 +0000")
         feed = f"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{NAME} - {html.escape(g['board'])}</title><link>{SITE}/</link><description>{html.escape(g['desc'])}</description>
 <item><title>{html.escape(g['title'])}</title><link>{SITE}/guides/{g['slug']}.html</link><guid isPermaLink="true">{SITE}/guides/{g['slug']}.html</guid><pubDate>{pub}</pubDate>
-<description>{html.escape(g['desc'])} Updated {TODAY.isoformat()}.</description><enclosure url="{SITE}/img/{g['slug']}.png" type="image/png" length="{os.path.getsize(f"{ROOT}/img/{g['slug']}.png")}"/></item></channel></rss>"""
+<description>{html.escape(g['desc'])} Updated {day.isoformat()}.</description><enclosure url="{SITE}/img/{g['slug']}.png" type="image/png" length="{os.path.getsize(f"{ROOT}/img/{g['slug']}.png")}"/></item></channel></rss>"""
         open(f"{ROOT}/feeds/{g['slug']}.xml", "w").write(feed)
     home = f"""<span class="tag">SPACE AND SCIENCE GIFTS</span><h1>Gift ideas for kids who love space and science</h1>
 <p class="lead">Short, honest gift guides: telescopes, building kits and more, picked by age and interest.</p><div class="grid">{''.join(cards)}</div>"""
