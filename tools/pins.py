@@ -67,14 +67,32 @@ PINS = [
       pts=["15 glow marbles", "Storage bag", "STEM building"], pal=0),
  dict(id="d02", head="Need a First Circuit Kit for Ages 5 to 9?", sub="Simple snap-together builds", name="Snap Circuits Beginner SCB-20",
       pts=["Beginner friendly", "Introduces circuits", "Ages 5 to 9"], pal=0),
+ dict(id="p37", head="Solar Robot Kit With 12 Builds", sub="Build it, then let the sun run it", name="Sillbird 12-in-1 Solar Robot Kit",
+      pts=["12 robot builds", "190 pieces", "Ages 8 to 13"], pal=2),
+ dict(id="p38", head="Human Body Model With Glowing Bones", sub="Organs and muscles to explore", name="NatGeo Human Body Model",
+      pts=["32 pieces", "Glow-in-the-dark bones", "Forceps and ID chart"], pal=1),
+ dict(id="p39", head="Start a Real Rock Collection", sub="Gemstones, crystals and an expert book", name="NatGeo Rock Collection Box and Book",
+      pts=["Real gemstones", "Rocks and minerals book", "Storage box"], pal=3),
+ dict(id="p40", head="AR World Globe for Curious Kids", sub="1000+ facts on animals and places", name="PlayShifu Orboot Earth",
+      pts=["1000+ facts", "Animals and monuments", "Ages 4 to 10"], pal=0),
+ dict(id="p41", head="A Tiny Garden That Glows", sub="A terrarium kit for ages 6 and up", name="Grow 'N Glow Terrarium Kit",
+      pts=["Terrarium kit", "STEM science", "Ages 6+"], pal=2),
+ dict(id="d03", head="First Circuit Kit for Kids 5 to 9", sub="Simple snap-together builds", name="Snap Circuits Beginner SCB-20",
+      pts=["Beginner friendly", "Introduces circuits", "Ages 5 to 9"], pal=4),
 ]
 PALETTES = [((15,27,61),(40,62,121),(242,179,61),(70,120,210)),
             ((38,16,58),(90,40,120),(255,140,170),(120,90,220)),
             ((10,48,56),(20,100,110),(255,200,80),(60,170,160)),
-            ((52,22,22),(120,50,50),(255,190,90),(220,110,90))]
+            ((52,22,22),(120,50,50),(255,190,90),(220,110,90)),
+            ((247,249,253),(222,233,250),(242,179,61),(120,170,230))]  # 4 = light/bright (experiment Day 3)
 def make(p):
     W, H = 1000, 1500
     top, bot, acc, pl = PALETTES[p["pal"]]
+    light = p["pal"] == 4
+    ink = (15, 27, 61) if light else top            # text on the accent pill and in the white box
+    head_c = (15, 27, 61) if light else (255, 255, 255)
+    sub_c = (60, 78, 120) if light else (200, 212, 245)
+    star_c = (190, 204, 232) if light else (255, 255, 255)
     im = Image.new("RGB", (W, H), top); d = ImageDraw.Draw(im)
     for y in range(H):
         t = y / H; d.line([(0, y), (W, y)], fill=tuple(int(top[i] + (bot[i] - top[i]) * t) for i in range(3)))
@@ -82,7 +100,7 @@ def make(p):
     for _ in range(80):
         x, y, r = rnd.randint(0, W), rnd.randint(0, H), rnd.choice([1, 1, 2, 3])
         if 60 < x < 940 and 150 < y < 1130: continue
-        d.ellipse([x-r, y-r, x+r, y+r], fill=(255, 255, 255))
+        d.ellipse([x-r, y-r, x+r, y+r], fill=star_c)
     f = lambda s: ImageFont.truetype(FONT, s)
     def wrap(t, font, mw):
         ws, ls, c = t.split(), [], ""
@@ -92,28 +110,28 @@ def make(p):
             else: ls.append(c); c = w
         ls.append(c); return ls
     d.rounded_rectangle([70, 80, 70 + 40 + d.textlength("GIFT IDEA", font=f(34)), 146], 33, fill=acc)
-    d.text((90, 93), "GIFT IDEA", font=f(34), fill=top)
+    d.text((90, 93), "GIFT IDEA", font=f(34), fill=ink)
     y = 200
-    for l in wrap(p["head"], f(92), 860): d.text((70, y), l, font=f(92), fill=(255, 255, 255)); y += 106
+    for l in wrap(p["head"], f(92), 860): d.text((70, y), l, font=f(92), fill=head_c); y += 106
     y += 10
-    for l in wrap(p["sub"], f(44), 860): d.text((70, y), l, font=f(44), fill=(200, 212, 245)); y += 58
+    for l in wrap(p["sub"], f(44), 860): d.text((70, y), l, font=f(44), fill=sub_c); y += 58
     y += 50
     nl = wrap(p["name"], f(40), 780)
     bh = 50 + 56 * len(nl) + 30 + 110 * len(p["pts"]) + 20
-    d.rounded_rectangle([70, y, 930, y + bh], 30, fill=(255, 255, 255))
+    d.rounded_rectangle([70, y, 930, y + bh], 30, fill=(255, 255, 255), outline=(200, 214, 240) if light else None, width=3 if light else 0)
     yy = y + 40
-    for l in nl: d.text((110, yy), l, font=f(40), fill=top); yy += 56
+    for l in nl: d.text((110, yy), l, font=f(40), fill=ink); yy += 56
     yy += 30
     for t in p["pts"]:
         d.ellipse([110, yy + 12, 150, yy + 52], fill=acc)
-        d.text((176, yy + 6), t, font=f(46), fill=top); yy += 110
+        d.text((176, yy + 6), t, font=f(46), fill=ink); yy += 110
     cy = y + bh + 60
     lab = "Tap to see it on Amazon"
     d.rounded_rectangle([70, cy, 70 + 60 + d.textlength(lab, font=f(40)), cy + 90], 45, fill=acc)
-    d.text((100, cy + 20), lab, font=f(40), fill=top)
+    d.text((100, cy + 20), lab, font=f(40), fill=ink)
     d.text((70, 1440), "palebluelab.github.io", font=f(30), fill=(200, 212, 245))
     d.ellipse([620, 1250, 1180, 1810], fill=acc); d.ellipse([-160, 1330, 260, 1750], fill=pl)
-    d.text((70, 1440), "palebluelab.github.io", font=f(30), fill=(255, 255, 255))
+    d.text((70, 1440), "palebluelab.github.io", font=f(30), fill=(15, 27, 61) if light else (255, 255, 255))
     os.makedirs(f"{ROOT}/img/pins", exist_ok=True)
     im.save(f"{ROOT}/img/pins/{p['id']}.png", optimize=True)
 import sys
