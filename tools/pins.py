@@ -79,6 +79,17 @@ PINS = [
       pts=["Terrarium kit", "STEM science", "Ages 6+"], pal=2),
  dict(id="d03", head="First Circuit Kit for Kids 5 to 9", sub="Simple snap-together builds", name="Snap Circuits Beginner SCB-20",
       pts=["Beginner friendly", "Introduces circuits", "Ages 5 to 9"], pal=4),
+    # 2026-12-16 extra gift pins (not experiment pins)
+    dict(id="p42", head="A Brain Teaser With 228 Challenges", sub="A 3D puzzle for kids 8 to 12", name="Educational Insights Kanoodle",
+         pts=["228 challenges", "3D brain teaser", "Ages 8 to 12"], pal=1),
+    dict(id="p43", head="45 Gross Experiments", sub="Slime making and a brain dissection", name="National Geographic STEM Science Kit",
+         pts=["45 experiments", "Slime making", "Ages 8 to 12"], pal=2),
+    dict(id="p44", head="Science Magic for Kids", sub="100+ experiments for kids 8 to 12", name="National Geographic Science Magic Kit",
+         pts=["100+ experiments", "Magic tricks", "Ages 8 to 12"], pal=3),
+    dict(id="p45", head="A Classic Walking Spring Toy", sub="The original metal Slinky", name="Slinky Brand The Original Slinky",
+         pts=["Metal walking spring", "Party favor size", "Fidget toy"], pal=0),
+    dict(id="p46", head="A Falling Marble Logic Game", sub="A STEM brain game for kids 8 to 12", name="ThinkFun Gravity Maze",
+         pts=["Marble maze logic", "STEM toy", "Ages 8 to 12"], pal=2),
 ]
 PALETTES = [((15,27,61),(40,62,121),(242,179,61),(70,120,210)),
             ((38,16,58),(90,40,120),(255,140,170),(120,90,220)),
