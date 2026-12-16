@@ -58,7 +58,7 @@ GUIDES = [
         blurb="A 12-in-1 aerospace set with a heavy transport rocket and launcher. One box, several different space builds.",
         pts=["566 pieces","12 builds in one set","Rocket and launcher"]),
   ]),
- dict(slug="science-experiment-kits-for-kids", board="Kids Science Experiment Kits",
+ dict(slug="science-experiment-kits-for-kids", top=dict(asin="B0876F6STP", name="National Geographic Science Magic Kit, 100+ Experiments", age="Ages 8 to 12", why="Magic tricks and chemistry activities in one box, with more than 100 hands-on experiments listed for kids 8 to 12.", checked="2026-12-16"), board="Kids Science Experiment Kits",
   title="Science Experiment Kits for Kids Ages 8-12: 3 Picks",
   h1="Science Experiment Kits for Kids",
   kicker="STEM GIFTS", cover_line="Chemistry, slime and crystals",
@@ -380,7 +380,7 @@ GUIDES = [
         pts=["Large size","North latitude 30 to 40","Star finder"]),
   ]),
 
- dict(slug="space-toys-and-gifts-for-kids-ages-3-to-7", board="Space Gifts by Age",
+ dict(slug="space-toys-and-gifts-for-kids-ages-3-to-7", top=dict(asin="B00000IZKX", name="Slinky Brand The Original Slinky Walking Spring Toy", age="Listed as a toy for 3 year olds", why="The original metal walking spring toy, listed for basket stuffers, party favors and fidget play.", checked="2026-12-16"), board="Space Gifts by Age",
   title="Space Toys and Gifts for Kids Ages 3 to 7: 5 Picks",
   h1="Space Gifts for Kids Ages 3 to 7",
   kicker="SPACE GIFTS BY AGE", cover_line="Rockets, shuttles and first space books",
@@ -536,7 +536,7 @@ GUIDES = [
         blurb="Seasonal star charts listed for learning constellations and deep-sky objects, made for beginners.",
         pts=["Seasonal star charts","Constellations and deep sky","Beginner friendly"]),
   ]),
- dict(slug="space-stocking-stuffers-for-kids", checked="2026-12-11", board="Space Gifts by Age",
+ dict(slug="space-stocking-stuffers-for-kids", top=dict(asin="B000FGECAI", name="Educational Insights Kanoodle 3D Brain Teaser Puzzle", age="Kids 8 to 12, and adults", why="A small 3D brain teaser with 228 challenges, listed for kids 8 to 12 and as a puzzle game for adults.", checked="2026-12-16"), checked="2026-12-11", board="Space Gifts by Age",
   title="Space Stocking Stuffers for Kids: 5 Small Space Gifts",
   h1="Space Stocking Stuffers for Kids",
   kicker="LAST-MINUTE GIFTS", cover_line="Small gifts, big space fun",
@@ -588,7 +588,7 @@ GUIDES = [
         blurb="A LEGO space science mech, set number 30694, to add a robot to a kid's space collection.",
         pts=["Space science mech","Set 30694","Adds to a space collection"]),
   ]),
- dict(slug="electronics-and-circuit-kits-for-kids", checked="2026-12-13", board="Kids Science Experiment Kits",
+ dict(slug="electronics-and-circuit-kits-for-kids", top=dict(asin="B011M0XXXM", name="SNAP CIRCUITS Beginner SCB-20 STEM Electronics Toy", age="Ages 5 to 9", why="A beginner-friendly electronics set that introduces circuits through simple snap-together builds.", checked="2026-12-16"), checked="2026-12-13", board="Kids Science Experiment Kits",
   title="Electronics and Circuit Kits for Kids: 5 Snap and Build STEM Picks",
   h1="Electronics and Circuit Kits for Kids",
   kicker="STEM GIFTS", cover_line="Build circuits, lights and a radio",
@@ -793,7 +793,7 @@ GUIDES = [
         blurb="A 10-piece outdoor explorer kit listed with a magnifying glass, a butterfly net and a STEM guide.",
         pts=["10 pieces","Butterfly net","STEM guide"]),
   ]),
- dict(slug="marble-run-stem-building-sets-for-kids", checked="2026-12-14", board="Space Gifts by Age",
+ dict(slug="marble-run-stem-building-sets-for-kids", top=dict(asin="B00IUAAK2A", name="ThinkFun Gravity Maze Falling Marble Logic Game", age="Ages 8 to 12", why="A falling marble logic game listed as a STEM toy for kids 8 to 12, for critical thinking and problem solving.", checked="2026-12-16"), checked="2026-12-14", board="Space Gifts by Age",
   title="Marble Run STEM Building Sets for Kids: 5 Picks by Age",
   h1="Marble Run STEM Building Sets",
   kicker="STEM GIFTS BY AGE", cover_line="Build tracks, test gravity",
@@ -954,6 +954,7 @@ h1{font-size:34px;line-height:1.2;margin:30px 0 10px}h2{margin:34px 0 10px}.lead
 .item ul{margin:10px 0 14px;padding-left:20px}.btn{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;padding:11px 20px;border-radius:999px;text-decoration:none}
 .how dt{font-weight:700;margin-top:10px}.how dd{margin:2px 0 0;color:var(--mut)}
 footer{margin:50px 0 30px;color:var(--mut);font-size:14px}footer a{color:var(--mut)}
+.top{background:#fff;border:3px solid var(--gold);border-radius:14px;padding:18px 20px;margin:16px 0 8px}.top .k{font-size:13px;letter-spacing:.08em;font-weight:700;color:#8a6410;margin:0}.top h2{margin:4px 0 4px;font-size:22px}
 .tag{display:inline-block;background:var(--navy);color:var(--gold);font-size:12px;letter-spacing:.08em;padding:3px 10px;border-radius:999px;font-weight:700}
 """
 
@@ -1042,7 +1043,13 @@ def build():
             items += f"""<section class="item"><h3>{i}. {html.escape(it['name'])}</h3><p class="age">{html.escape(it['age'])}</p>
 <p>{html.escape(it['blurb'])}</p><ul>{pts}</ul>
 <a class="btn" href="{link(it['asin'])}" rel="sponsored nofollow noopener" target="_blank">See it on Amazon</a></section>"""
-        body = f"""<span class="tag">{html.escape(g['kicker'])}</span><h1>{html.escape(g['h1'])}</h1>
+        top = ""
+        if g.get("top"):
+            t = g["top"]; td = datetime.date.fromisoformat(t["checked"])
+            top = f"""<section class="top"><p class="k">TOP PICK</p><h2>{html.escape(t['name'])}</h2><p class="age">{html.escape(t['age'])}</p>
+<p>{html.escape(t['why'])}</p><a class="btn" href="{link(t['asin'])}" rel="sponsored nofollow noopener" target="_blank">See it on Amazon</a>
+<p class="age">Sold by Amazon.com and in stock when checked on {td.strftime('%B %d, %Y')}. Availability can change.</p></section>"""
+        body = f"""<span class="tag">{html.escape(g['kicker'])}</span><h1>{html.escape(g['h1'])}</h1>{top}
 <p class="lead">{html.escape(g['intro'])}</p><img src="/img/{g['slug']}.png" alt="{html.escape(g['title'])}" width="400" style="border-radius:12px;max-width:100%">
 <h2>What to check before you buy</h2><dl class="how">{how}</dl>
 <h2>The picks</h2>{items}
