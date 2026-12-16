@@ -90,6 +90,20 @@ PINS = [
          pts=["Metal walking spring", "Party favor size", "Fidget toy"], pal=0),
     dict(id="p46", head="A Falling Marble Logic Game", sub="A STEM brain game for kids 8 to 12", name="ThinkFun Gravity Maze",
          pts=["Marble maze logic", "STEM toy", "Ages 8 to 12"], pal=2),
+    # 2026-12-16 daily batch (Plan A: pins link to guide pages, not Amazon)
+    dict(id="p47", tag="CHRISTMAS GIFT GUIDE", cta="Tap to see the guide", head="Stocking Stuffers for Kids Who Love Space", sub="5 small space gifts, ages 3 and up", name="Inside the guide",
+         pts=["Sticker and water pads", "LEGO space cards", "Astronomy activity book"], pal=0),
+    dict(id="p48", tag="CHRISTMAS GIFT GUIDE", cta="Tap to see the guide", head="Electronics Kits for Kids Who Love to Build", sub="5 circuit kits, from age 5 up", name="Inside the guide",
+         pts=["Snap Circuits Beginner", "Build a working radio", "120-project circuit kit"], pal=2),
+    dict(id="p49", tag="CHRISTMAS GIFT GUIDE", cta="Tap to see the guide", head="Space Gifts for Kids Ages 3 to 7", sub="Playsets, moon sand and a first space book", name="Inside the guide",
+         pts=["Rocket ship playset", "NASA moon sand kit", "First Big Book of Space"], pal=1),
+    dict(id="p50", tag="GIFT GUIDE", cta="Tap to see the guide", head="Science Experiment Kits for Kids 8 to 12", sub="Chemistry, slime and magic tricks", name="Inside the guide",
+         pts=["Chemistry set, 100+", "45 gross experiments", "Science magic kit"], pal=3),
+    dict(id="p51", tag="GIFT GUIDE", cta="Tap to see the guide", head="Marble Run Sets for Kids by Age", sub="Build tracks and test gravity, ages 3 to 12", name="Inside the guide",
+         pts=["Glow-in-the-dark marbles", "Motorized elevator", "Magnetic tracks, ages 3+"], pal=0),
+    # experiment Day 4 (variable = board only; image = Day 1 template, new star layout)
+    dict(id="d04", head="First Circuit Kit for Kids 5 to 9", sub="Simple snap-together builds", name="Snap Circuits Beginner SCB-20",
+         pts=["Beginner friendly", "Introduces circuits", "Ages 5 to 9"], pal=0),
 ]
 PALETTES = [((15,27,61),(40,62,121),(242,179,61),(70,120,210)),
             ((38,16,58),(90,40,120),(255,140,170),(120,90,220)),
@@ -120,8 +134,9 @@ def make(p):
             if d.textlength(q, font=font) <= mw: c = q
             else: ls.append(c); c = w
         ls.append(c); return ls
-    d.rounded_rectangle([70, 80, 70 + 40 + d.textlength("GIFT IDEA", font=f(34)), 146], 33, fill=acc)
-    d.text((90, 93), "GIFT IDEA", font=f(34), fill=ink)
+    tag = p.get("tag", "GIFT IDEA")
+    d.rounded_rectangle([70, 80, 70 + 40 + d.textlength(tag, font=f(34)), 146], 33, fill=acc)
+    d.text((90, 93), tag, font=f(34), fill=ink)
     y = 200
     for l in wrap(p["head"], f(92), 860): d.text((70, y), l, font=f(92), fill=head_c); y += 106
     y += 10
@@ -137,7 +152,7 @@ def make(p):
         d.ellipse([110, yy + 12, 150, yy + 52], fill=acc)
         d.text((176, yy + 6), t, font=f(46), fill=ink); yy += 110
     cy = y + bh + 60
-    lab = "Tap to see it on Amazon"
+    lab = p.get("cta", "Tap to see it on Amazon")
     d.rounded_rectangle([70, cy, 70 + 60 + d.textlength(lab, font=f(40)), cy + 90], 45, fill=acc)
     d.text((100, cy + 20), lab, font=f(40), fill=ink)
     d.text((70, 1440), "palebluelab.github.io", font=f(30), fill=(200, 212, 245))
