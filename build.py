@@ -175,9 +175,9 @@ GUIDES = [
    dict(asin="B0H8XJKNJW", sh="2-in-1 USB Galaxy Projector", name="Galaxy Projector Night Light, 2-in-1 USB", age="Kids",
         blurb="A USB projector with 3 interchangeable films, Saturn, Moon and Galaxy, and adjustable brightness.",
         pts=["3 projection films","Saturn, Moon, Galaxy","Adjustable brightness"]),
-   dict(asin="B09TZRH852", sh="Star and Moon Night Light", name="Star Projector Night Light, Stars and Moon", age="Ages 3 to 9",
-        blurb="A star and moon projection lamp listed for kids ages 3 to 9 to fall asleep to.",
-        pts=["Stars and moon projection","Kids bedroom","Ages 3 to 9"]),
+   dict(asin="B007L7FKN2", sh="Cloud b Twilight Turtle", name="Cloud b Twilight Turtle Calming Nightlight Star Projector", age="Kids",
+        blurb="A turtle-shaped star projector that shows 8 constellations on the ceiling, listed with gentle brightness, 3 colors and auto-shutoff..",
+        pts=["8 constellations","3 colors, gentle brightness","Auto-shutoff"]),
   ]),
 
  dict(slug="kids-binoculars-for-stargazing-and-nature", board="Telescopes for Beginners",
