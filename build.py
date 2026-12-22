@@ -1321,7 +1321,7 @@ GUIDES = [
         blurb="A 254-piece goodie bag filler set with astronaut toys, stickers, stress balls, masks and necklaces.",
         pts=["254 pieces","Astronaut toys and stickers","Masks and necklaces"]),
   ]),
- dict(slug="space-rugs-and-bedding-for-kids-room", top=dict(asin="B0732DZSHQ", name="KC Cubs Outer Space Rug 5x7 for Kids, Solar System, Classroom & Playroom", age="Ages 3+", why="A 5x7 solar system rug with 8 numbered planets and the moon on low-pile nylon with a non-slip backing, listed for ages 3 and up.", checked="2026-12-22"), checked="2026-12-22", board="Space Gifts by Age",
+ dict(slug="space-rugs-and-bedding-for-kids-room", fv="B", top=dict(asin="B0732DZSHQ", name="KC Cubs Outer Space Rug 5x7 for Kids, Solar System, Classroom & Playroom", age="Ages 3+", why="A 5x7 solar system rug with 8 numbered planets and the moon on low-pile nylon with a non-slip backing, listed for ages 3 and up.", checked="2026-12-22"), checked="2026-12-22", board="Space Gifts by Age",
   title="Space Rugs and Bedding for a Kid's Room: 5 Picks",
   h1="Space Rugs and Bedding for a Kid's Room: 5 Picks",
   kicker="SPACE ROOM DECOR", cover_line="Rugs and bedding for a space bedroom",
@@ -1373,7 +1373,7 @@ GUIDES = [
         blurb="A custom framed canvas star chart for an anniversary, wedding or birthday.",
         pts=["Custom canvas print","Framed wall art","Star chart"]),
   ]),
- dict(slug="glow-in-the-dark-stars-and-planet-wall-decals", top=dict(asin="B08YYRH6GG", name="530Pcs Glow in the Dark Stars for Ceiling, Space Galaxy Wall Decals", age="Kids", why="A 530-piece glow in the dark set of stars, moon and planets that peels and sticks to a ceiling or wall.", checked="2026-12-22"), checked="2026-12-22", board="Space Gifts by Age",
+ dict(slug="glow-in-the-dark-stars-and-planet-wall-decals", fv="B", top=dict(asin="B08YYRH6GG", name="530Pcs Glow in the Dark Stars for Ceiling, Space Galaxy Wall Decals", age="Kids", why="A 530-piece glow in the dark set of stars, moon and planets that peels and sticks to a ceiling or wall.", checked="2026-12-22"), checked="2026-12-22", board="Space Gifts by Age",
   title="Glow in the Dark Stars and Planet Wall Decals: 5 Ceiling Sets",
   h1="Glow in the Dark Stars and Planet Wall Decals: 5 Ceiling Sets",
   kicker="CEILING DECOR", cover_line="Turn a ceiling into a night sky",
@@ -1520,9 +1520,16 @@ def build():
         cards.append(f"""<div class="card"><a href="/guides/{g['slug']}.html"><img src="/img/{g['slug']}.png" alt="{html.escape(g['h1'])}"><div><h3>{html.escape(g['h1'])}</h3><span class="age">{len(g['items'])} picks</span></div></a></div>""")
         # RSS feed for this board
         pub = day.strftime("%a, %d %b %Y 09:00:00 +0000")
+        # TEST T1 (22/12): arm "B" = keyword-first feed title and description; default arm "A" = unchanged. Applies only to NEW guides (old items never re-pin).
+        if g.get("fv") == "B":
+            kw = g['slug'].replace('-', ' ').title()
+            ftitle = f"{kw}: {len(g['items'])} Picks"
+            fdesc = f"{kw}. {g['desc']} A Pale Blue Lab gift guide with {len(g['items'])} picks."
+        else:
+            ftitle = g['title']; fdesc = f"{g['desc']} Updated {day.isoformat()}."
         feed = f"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>{NAME} - {html.escape(g['board'])}</title><link>{SITE}/</link><description>{html.escape(g['desc'])}</description>
-<item><title>{html.escape(g['title'])}</title><link>{SITE}/guides/{g['slug']}.html</link><guid isPermaLink="true">{SITE}/guides/{g['slug']}.html</guid><pubDate>{pub}</pubDate>
-<description>{html.escape(g['desc'])} Updated {day.isoformat()}.</description><enclosure url="{SITE}/img/{g['slug']}.png" type="image/png" length="{os.path.getsize(f"{ROOT}/img/{g['slug']}.png")}"/><media:content url="{SITE}/img/{g['slug']}.png" type="image/png" medium="image" width="1000" height="1500"/></item></channel></rss>"""
+<item><title>{html.escape(ftitle)}</title><link>{SITE}/guides/{g['slug']}.html</link><guid isPermaLink="true">{SITE}/guides/{g['slug']}.html</guid><pubDate>{pub}</pubDate>
+<description>{html.escape(fdesc)}</description><enclosure url="{SITE}/img/{g['slug']}.png" type="image/png" length="{os.path.getsize(f"{ROOT}/img/{g['slug']}.png")}"/><media:content url="{SITE}/img/{g['slug']}.png" type="image/png" medium="image" width="1000" height="1500"/></item></channel></rss>"""
         open(f"{ROOT}/feeds/{g['slug']}.xml", "w").write(feed)
     home = f"""<span class="tag">SPACE AND SCIENCE GIFTS</span><h1>Gift ideas for kids who love space and science</h1>
 <p class="lead">Short, honest gift guides: telescopes, building kits and more, picked by age and interest.</p><div class="grid">{''.join(cards)}</div>"""
