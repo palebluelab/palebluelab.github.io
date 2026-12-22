@@ -104,6 +104,16 @@ PINS = [
     # experiment Day 4 (variable = board only; image = Day 1 template, new star layout)
     dict(id="d04", head="First Circuit Kit for Kids 5 to 9", sub="Simple snap-together builds", name="Snap Circuits Beginner SCB-20",
          pts=["Beginner friendly", "Introduces circuits", "Ages 5 to 9"], pal=0),
+ dict(id="e01", head="Moon Lamp Gift for a Kid's Room", sub="16 colors with timer and dimming", name="3D Printed Moon Lamp Night Light, 4.8 inch",
+      pts=["16 colors", "Timer and dimming", "USB rechargeable"], pal=0),
+ dict(id="e02", head="Crystal Garden Kit for Ages 8 to 12", sub="Fast 6-hour growing time", name="National Geographic Crystal Growing Craft Kit",
+      pts=["6-hour growing time", "Real geode specimen", "STEM craft project"], pal=1),
+ dict(id="e03", head="Galaxy Projector for a Kid's Bedroom", sub="A nebula on the ceiling", name="Galaxy Projector Nebula Ceiling LED Lamp",
+      pts=["Remote and timer", "Nebula ceiling light", "Night light for kids"], pal=2),
+ dict(id="e04", head="Star Projector With a Bluetooth Speaker", sub="Ceiling lights plus music", name="Galaxy Projector with Bluetooth Speaker",
+      pts=["Bluetooth speaker", "Ceiling projector", "Room decor"], pal=3),
+ dict(id="e05", head="Star Projector Gift for Kids and Adults", sub="Timer and remote control", name="Star Projector Galaxy Night Light",
+      pts=["Timer", "Remote control", "Birthday gift idea"], pal=1),
 ]
 PALETTES = [((15,27,61),(40,62,121),(242,179,61),(70,120,210)),
             ((38,16,58),(90,40,120),(255,140,170),(120,90,220)),
