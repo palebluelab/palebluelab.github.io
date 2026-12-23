@@ -1553,6 +1553,7 @@ footer{margin:50px 0 30px;color:var(--mut);font-size:14px}footer a{color:var(--m
 def page(title, desc, body, path, extra_head=""):
     canon = SITE + path
     verify = f'<meta name="p:domain_verify" content="{PIN_VERIFY}"/>' if PIN_VERIFY else ""
+    verify += '<meta name="msvalidate.01" content="597686F19F2F11AF563166625170F87A" />'
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{canon}">
 {verify}<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="article">
