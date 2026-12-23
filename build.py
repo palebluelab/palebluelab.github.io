@@ -1677,6 +1677,7 @@ def build():
 <h2>Contact</h2><p>Open an issue at <a href="https://github.com/palebluelab/palebluelab.github.io/issues">github.com/palebluelab/palebluelab.github.io/issues</a>.</p>"""
     privacy = privacy.replace("share data.</h2>", "share data.</p>")
     open(f"{ROOT}/privacy.html", "w").write(page("Privacy Policy | " + NAME, "Privacy policy for Pale Blue Lab.", privacy, "/privacy.html"))
+    open(f"{ROOT}/430743f64292d5ba6c4d0823e28818db.txt", "w").write("430743f64292d5ba6c4d0823e28818db")
     open(f"{ROOT}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     urls = ["/", "/about.html", "/privacy.html"] + [f"/guides/{g['slug']}.html" for g in GUIDES]
     open(f"{ROOT}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc></url>" for u in urls) + "</urlset>")
