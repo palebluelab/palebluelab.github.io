@@ -1560,7 +1560,7 @@ def page(title, desc, body, path, extra_head=""):
 <header><div class="w"><a href="/">{NAME}</a><nav><a href="/">Gift guides</a><a href="/about.html">About</a></nav></div></header>
 <div class="disc"><div class="w">{DISC} Product links on this page are affiliate links.</div></div>
 <main class="w">{body}</main>
-<div class="w"><footer>&copy; 2026 {NAME}. Independent gift ideas for kids who love space and science. Product details come from each listing and can change; check the listing before you buy. <a href="/about.html">About and disclosure</a></footer></div>
+<div class="w"><footer>&copy; 2026 {NAME}. Independent gift ideas for kids who love space and science. Product details come from each listing and can change; check the listing before you buy. <a href="/about.html">About and disclosure</a> &middot; <a href="/privacy.html">Privacy</a></footer></div>
 </body></html>"""
 
 PALETTES = [((15,27,61),(40,62,121),(242,179,61),(70,120,210)),
@@ -1668,8 +1668,16 @@ def build():
 <p><strong>Affiliate disclosure:</strong> {DISC} Links to Amazon on this site are affiliate links: if you buy through them we may earn a small commission at no extra cost to you. We do not show prices or star ratings, because they change; check the listing for current details.</p>
 <p>We pick products from their own listings and only describe what the listing states.</p>"""
     open(f"{ROOT}/about.html", "w").write(page("About and disclosure | " + NAME, "About Pale Blue Lab and affiliate disclosure.", about, "/about.html"))
+    privacy = f"""<h1>Privacy Policy</h1><p class="lead">Last updated: December 23, 2026</p>
+<p>{NAME} is an independent gift guide site run by one person.</p>
+<h2>What this site collects</h2><p>We do not ask for or store personal information. The site has no accounts, no analytics and no cookies of its own. It is hosted on GitHub Pages, and some pages load fonts from Google Fonts; those services may process technical data such as your IP address under their own policies.</p>
+<h2>Amazon links</h2><p>{DISC} When you click a product link, Amazon may use cookies to record the referral under its own privacy notice.</p>
+<h2>Pinterest API</h2><p>Our app uses the Pinterest API only with the site owner's own account, to create and schedule Pins and read that account's performance reports. It is not offered to other users, does not collect other people's Pinterest data, and does not sell or share data.</h2>
+<h2>Contact</h2><p>Open an issue at <a href="https://github.com/palebluelab/palebluelab.github.io/issues">github.com/palebluelab/palebluelab.github.io/issues</a>.</p>"""
+    privacy = privacy.replace("share data.</h2>", "share data.</p>")
+    open(f"{ROOT}/privacy.html", "w").write(page("Privacy Policy | " + NAME, "Privacy policy for Pale Blue Lab.", privacy, "/privacy.html"))
     open(f"{ROOT}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-    urls = ["/", "/about.html"] + [f"/guides/{g['slug']}.html" for g in GUIDES]
+    urls = ["/", "/about.html", "/privacy.html"] + [f"/guides/{g['slug']}.html" for g in GUIDES]
     open(f"{ROOT}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc></url>" for u in urls) + "</urlset>")
     open(f"{ROOT}/.nojekyll", "w").write("")
 
