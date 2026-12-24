@@ -1550,18 +1550,32 @@ footer{margin:50px 0 30px;color:var(--mut);font-size:14px}footer a{color:var(--m
 .tag{display:inline-block;background:var(--navy);color:var(--gold);font-size:12px;letter-spacing:.08em;padding:3px 10px;border-radius:999px;font-weight:700}
 """
 
-def page(title, desc, body, path, extra_head=""):
+# Microsoft Clarity: cookieless (consent denied), buying guides read by adults only.
+CLARITY_ID = "zxx5y4mj5c"
+NO_CLARITY = {"space-gifts-for-teens", "science-fair-display-boards-and-project-supplies"}  # guides a child or teen may read for themselves: no tag
+CLARITY = """<script>
+(function(){try{if(localStorage.getItem('noclarity'))return}catch(e){}
+if(navigator.globalPrivacyControl)return;
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+c[a]('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window,document,"clarity","script","__ID__")})();
+</script>""".replace("__ID__", CLARITY_ID)
+CLARITY_NOTE = ' This page uses Microsoft Clarity to see how it is used; Microsoft collects this data too. <a href="/privacy.html#analytics">Details and opt-out</a>.'
+
+def page(title, desc, body, path, extra_head="", analytics=False):
     canon = SITE + path
     verify = f'<meta name="p:domain_verify" content="{PIN_VERIFY}"/>' if PIN_VERIFY else ""
     verify += '<meta name="msvalidate.01" content="597686F19F2F11AF563166625170F87A" />'
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{canon}">
 {verify}<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="article">
-<style>{CSS}</style>{extra_head}</head><body>
+<style>{CSS}</style>{CLARITY if analytics else ""}{extra_head}</head><body>
 <header><div class="w"><a href="/">{NAME}</a><nav><a href="/">Gift guides</a><a href="/about.html">About</a></nav></div></header>
 <div class="disc"><div class="w">{DISC} Product links on this page are affiliate links.</div></div>
 <main class="w">{body}</main>
-<div class="w"><footer>&copy; 2026 {NAME}. Independent gift ideas for kids who love space and science. Product details come from each listing and can change; check the listing before you buy. <a href="/about.html">About and disclosure</a> &middot; <a href="/privacy.html">Privacy</a></footer></div>
+<div class="w"><footer>&copy; 2026 {NAME}. Independent gift ideas for kids who love space and science. Product details come from each listing and can change; check the listing before you buy. <a href="/about.html">About and disclosure</a> &middot; <a href="/privacy.html">Privacy</a>{CLARITY_NOTE if analytics else ""}</footer></div>
 </body></html>"""
 
 PALETTES = [((15,27,61),(40,62,121),(242,179,61),(70,120,210)),
@@ -1647,7 +1661,7 @@ def build():
 <h2>What to check before you buy</h2><dl class="how">{how}</dl>
 <h2>The picks</h2>{items}
 <p class="age">Last checked {day.strftime('%B %d, %Y')}. Availability can change.</p>"""
-        open(f"{ROOT}/guides/{g['slug']}.html", "w").write(page(g["title"], g["desc"], body, f"/guides/{g['slug']}.html"))
+        open(f"{ROOT}/guides/{g['slug']}.html", "w").write(page(g["title"], g["desc"], body, f"/guides/{g['slug']}.html", analytics=g["slug"] not in NO_CLARITY))
         cards.append(f"""<div class="card"><a href="/guides/{g['slug']}.html"><img src="/img/{g['slug']}.png" alt="{html.escape(g['h1'])}"><div><h3>{html.escape(g['h1'])}</h3><span class="age">{len(g['items'])} picks</span></div></a></div>""")
         # RSS feed for this board
         pub = day.strftime("%a, %d %b %Y 09:00:00 +0000")
@@ -1669,13 +1683,23 @@ def build():
 <p><strong>Affiliate disclosure:</strong> {DISC} Links to Amazon on this site are affiliate links: if you buy through them we may earn a small commission at no extra cost to you. We do not show prices or star ratings, because they change; check the listing for current details.</p>
 <p>We pick products from their own listings and only describe what the listing states.</p>"""
     open(f"{ROOT}/about.html", "w").write(page("About and disclosure | " + NAME, "About Pale Blue Lab and affiliate disclosure.", about, "/about.html"))
-    privacy = f"""<h1>Privacy Policy</h1><p class="lead">Last updated: December 23, 2026</p>
+    privacy = f"""<h1>Privacy Policy</h1><p class="lead">Last updated: December 24, 2026</p>
 <p>{NAME} is an independent gift guide site run by one person.</p>
-<h2>What this site collects</h2><p>We do not ask for or store personal information. The site has no accounts, no analytics and no cookies of its own. It is hosted on GitHub Pages, and some pages load fonts from Google Fonts; those services may process technical data such as your IP address under their own policies.</p>
+<h2>What this site collects</h2><p>We do not ask you for personal information and the site has no accounts. It is hosted on GitHub Pages, and some pages load fonts from Google Fonts; those services may process technical data such as your IP address under their own policies.</p>
+<h2 id="analytics">Analytics (Microsoft Clarity)</h2><p>Most of our gift guide pages use Microsoft Clarity, a service from Microsoft, to show us how visitors use them through behavioral metrics, heatmaps and session replay (a reconstruction of clicks, scrolling and page movement). We use this to improve the guides.</p>
+<p>This means a third party, Microsoft, collects data about your visit, which may include personal data such as your IP address, device and browser details, the pages you view and what you do on them. Microsoft also receives this data to provide Microsoft Advertising, and may use it for its own purposes, including advertising. See the <a href="https://www.microsoft.com/privacy/privacystatement">Microsoft Privacy Statement</a>.</p>
+<p>We tell Clarity that cookie consent is denied, so it is not allowed to set cookies or to link one page view to the next.</p>
+<p>Your choices: you can manage Microsoft ad personalization at <a href="https://choice.microsoft.com">choice.microsoft.com</a>. The button below turns Clarity off on this site in this browser, and we do not load it for browsers that send a Global Privacy Control signal. Your choice is remembered in your browser's local storage until you clear it.</p>
+<p><button type="button" id="optout" class="btn" style="border:0;cursor:pointer;font:inherit;font-weight:700" hidden></button></p>
+<script>
+(function(){{var b=document.getElementById('optout');try{{var s=localStorage;s.getItem('noclarity')}}catch(e){{return}}
+function show(){{b.textContent=s.getItem('noclarity')?'Analytics is off in this browser. Turn it back on':'Turn off analytics in this browser'}}
+b.onclick=function(){{if(s.getItem('noclarity'))s.removeItem('noclarity');else s.setItem('noclarity','1');show()}};show();b.hidden=false}})();
+</script>
+<p>This site is written for adults choosing gifts. It is not directed at children.</p>
 <h2>Amazon links</h2><p>{DISC} When you click a product link, Amazon may use cookies to record the referral under its own privacy notice.</p>
-<h2>Pinterest API</h2><p>Our app uses the Pinterest API only with the site owner's own account, to create and schedule Pins and read that account's performance reports. It is not offered to other users, does not collect other people's Pinterest data, and does not sell or share data.</h2>
+<h2>Pinterest API</h2><p>Our app uses the Pinterest API only with the site owner's own account, to create and schedule Pins and read that account's performance reports. It is not offered to other users, does not collect other people's Pinterest data, and does not sell or share data.</p>
 <h2>Contact</h2><p>Open an issue at <a href="https://github.com/palebluelab/palebluelab.github.io/issues">github.com/palebluelab/palebluelab.github.io/issues</a>.</p>"""
-    privacy = privacy.replace("share data.</h2>", "share data.</p>")
     open(f"{ROOT}/privacy.html", "w").write(page("Privacy Policy | " + NAME, "Privacy policy for Pale Blue Lab.", privacy, "/privacy.html"))
     open(f"{ROOT}/430743f64292d5ba6c4d0823e28818db.txt", "w").write("430743f64292d5ba6c4d0823e28818db")
     open(f"{ROOT}/googleb523e8afeea8a67e.html", "w").write("google-site-verification: googleb523e8afeea8a67e.html")

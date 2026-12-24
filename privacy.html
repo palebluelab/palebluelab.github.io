@@ -21,9 +21,20 @@ footer{margin:50px 0 30px;color:var(--mut);font-size:14px}footer a{color:var(--m
 </style></head><body>
 <header><div class="w"><a href="/">Pale Blue Lab</a><nav><a href="/">Gift guides</a><a href="/about.html">About</a></nav></div></header>
 <div class="disc"><div class="w">As an Amazon Associate I earn from qualifying purchases. Product links on this page are affiliate links.</div></div>
-<main class="w"><h1>Privacy Policy</h1><p class="lead">Last updated: December 23, 2026</p>
+<main class="w"><h1>Privacy Policy</h1><p class="lead">Last updated: December 24, 2026</p>
 <p>Pale Blue Lab is an independent gift guide site run by one person.</p>
-<h2>What this site collects</h2><p>We do not ask for or store personal information. The site has no accounts, no analytics and no cookies of its own. It is hosted on GitHub Pages, and some pages load fonts from Google Fonts; those services may process technical data such as your IP address under their own policies.</p>
+<h2>What this site collects</h2><p>We do not ask you for personal information and the site has no accounts. It is hosted on GitHub Pages, and some pages load fonts from Google Fonts; those services may process technical data such as your IP address under their own policies.</p>
+<h2 id="analytics">Analytics (Microsoft Clarity)</h2><p>Most of our gift guide pages use Microsoft Clarity, a service from Microsoft, to show us how visitors use them through behavioral metrics, heatmaps and session replay (a reconstruction of clicks, scrolling and page movement). We use this to improve the guides.</p>
+<p>This means a third party, Microsoft, collects data about your visit, which may include personal data such as your IP address, device and browser details, the pages you view and what you do on them. Microsoft also receives this data to provide Microsoft Advertising, and may use it for its own purposes, including advertising. See the <a href="https://www.microsoft.com/privacy/privacystatement">Microsoft Privacy Statement</a>.</p>
+<p>We tell Clarity that cookie consent is denied, so it is not allowed to set cookies or to link one page view to the next.</p>
+<p>Your choices: you can manage Microsoft ad personalization at <a href="https://choice.microsoft.com">choice.microsoft.com</a>. The button below turns Clarity off on this site in this browser, and we do not load it for browsers that send a Global Privacy Control signal. Your choice is remembered in your browser's local storage until you clear it.</p>
+<p><button type="button" id="optout" class="btn" style="border:0;cursor:pointer;font:inherit;font-weight:700" hidden></button></p>
+<script>
+(function(){var b=document.getElementById('optout');try{var s=localStorage;s.getItem('noclarity')}catch(e){return}
+function show(){b.textContent=s.getItem('noclarity')?'Analytics is off in this browser. Turn it back on':'Turn off analytics in this browser'}
+b.onclick=function(){if(s.getItem('noclarity'))s.removeItem('noclarity');else s.setItem('noclarity','1');show()};show();b.hidden=false})();
+</script>
+<p>This site is written for adults choosing gifts. It is not directed at children.</p>
 <h2>Amazon links</h2><p>As an Amazon Associate I earn from qualifying purchases. When you click a product link, Amazon may use cookies to record the referral under its own privacy notice.</p>
 <h2>Pinterest API</h2><p>Our app uses the Pinterest API only with the site owner's own account, to create and schedule Pins and read that account's performance reports. It is not offered to other users, does not collect other people's Pinterest data, and does not sell or share data.</p>
 <h2>Contact</h2><p>Open an issue at <a href="https://github.com/palebluelab/palebluelab.github.io/issues">github.com/palebluelab/palebluelab.github.io/issues</a>.</p></main>
