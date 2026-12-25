@@ -9,6 +9,13 @@ SITE = "https://palebluelab.github.io"
 TAG = "plbsite01-20"
 DISC = "As an Amazon Associate I earn from qualifying purchases."
 NAME = "Pale Blue Lab"
+# Pages that also link to a non-Amazon store (Awin): wider disclosure and one extra pick after the Amazon ones.
+DISC_MULTI = DISC + " I may also earn a commission from other stores linked here, at no extra cost to you."
+GKC_ROCKET = dict(heading="Also worth a look, not on Amazon", name="Rocket Science Discovery Box by Green Kid Crafts",
+    age="Ages 5 and up.", blurb="A box of six hands-on experiments for kids who like to know why rockets fly.",
+    pts=["Air pressure experiments","Rubber rockets and rocket races","A scale model of the solar system","A 12-page magazine with comics, games and puzzles"],
+    button="See it at Green Kid Crafts",
+    url="https://www.awin1.com/cread.php?awinmid=83693&awinaffid=3199289&ued=https%3A%2F%2Fwww.greenkidcrafts.com%2Fproducts%2Frocket-science-box")
 PIN_VERIFY = os.environ.get("PIN_VERIFY", "0198e812382db619c57810aef359dbc6")  # Pinterest claim tag
 ROOT = os.path.dirname(os.path.abspath(__file__))
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -38,7 +45,7 @@ GUIDES = [
         blurb="A travel-friendly 80mm refractor with a 500mm focal length. The listing includes a tripod, phone adapter, stickers and a backpack, so it packs up for trips.",
         pts=["80mm / 500mm portable refractor","Tripod and phone adapter","Backpack and stickers included"]),
   ]),
- dict(slug="solar-system-space-building-kits", board="Planet & Solar System Models",
+ dict(slug="solar-system-space-building-kits", extra=GKC_ROCKET, board="Planet & Solar System Models",
   title="Space and Solar System Building Kits for Kids: 3 Picks",
   h1="Space and Solar System Building Kits",
   kicker="STEM GIFTS", cover_line="Build planets, rockets and shuttles",
@@ -403,7 +410,7 @@ GUIDES = [
         blurb="A LEGO set listed as a 3-in-1 build: a space shuttle, a second spaceship or an astronaut.",
         pts=["3-in-1 build","Ages 6+","Set 31134"]),
   ]),
- dict(slug="rocket-launcher-toys-for-kids-ages-8-to-12", board="Space Gifts by Age",
+ dict(slug="rocket-launcher-toys-for-kids-ages-8-to-12", extra=GKC_ROCKET, board="Space Gifts by Age",
   title="Rocket Launcher Toys and Rocket Kits for Kids Ages 8 to 12: 5 Picks",
   h1="Rocket Launchers and Rocket Kits for Kids",
   kicker="SPACE GIFTS BY AGE", cover_line="Launch, build and fly",
@@ -1561,7 +1568,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 </script>""".replace("__ID__", CLARITY_ID)
 CLARITY_NOTE = ' This page uses Microsoft Clarity to see how it is used; Microsoft collects this data too. <a href="/privacy.html#analytics">Details and opt-out</a>.'
 
-def page(title, desc, body, path, extra_head="", analytics=False):
+def page(title, desc, body, path, extra_head="", analytics=False, disc=DISC):
     canon = SITE + path
     verify = f'<meta name="p:domain_verify" content="{PIN_VERIFY}"/>' if PIN_VERIFY else ""
     verify += '<meta name="msvalidate.01" content="597686F19F2F11AF563166625170F87A" />'
@@ -1570,7 +1577,7 @@ def page(title, desc, body, path, extra_head="", analytics=False):
 {verify}<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="article">
 <style>{CSS}</style>{CLARITY if analytics else ""}{extra_head}</head><body>
 <header><div class="w"><a href="/">{NAME}</a><nav><a href="/">Gift guides</a><a href="/about.html">About</a></nav></div></header>
-<div class="disc"><div class="w">{DISC} Product links on this page are affiliate links.</div></div>
+<div class="disc"><div class="w">{disc} Product links on this page are affiliate links.</div></div>
 <main class="w">{body}</main>
 <div class="w"><footer>&copy; 2026 {NAME}. Independent gift ideas for kids who love space and science. Product details come from each listing and can change; check the listing before you buy. <a href="/about.html">About and disclosure</a> &middot; <a href="/privacy.html">Privacy</a>{CLARITY_NOTE if analytics else ""}</footer></div>
 </body></html>"""
@@ -1647,6 +1654,13 @@ def build():
             items += f"""<section class="item"><h3>{i}. {html.escape(it['name'])}</h3><p class="age">{html.escape(it['age'])}</p>
 <p>{html.escape(it['blurb'])}</p><ul>{pts}</ul>
 <a class="btn" href="{link(it['asin'])}" rel="sponsored nofollow noopener" target="_blank">See it on Amazon</a></section>"""
+        extra = ""
+        if g.get("extra"):
+            e = g["extra"]
+            pts = "".join(f"<li>{html.escape(p)}</li>" for p in e["pts"])
+            extra = f"""\n<h2>{html.escape(e['heading'])}</h2><section class="item"><h3>{html.escape(e['name'])}</h3><p class="age">{html.escape(e['age'])}</p>
+<p>{html.escape(e['blurb'])}</p><ul>{pts}</ul>
+<a class="btn" href="{html.escape(e['url'])}" rel="sponsored nofollow noopener" target="_blank">{html.escape(e['button'])}</a></section>"""
         top = ""
         if g.get("top"):
             t = g["top"]; td = datetime.date.fromisoformat(t["checked"])
@@ -1656,9 +1670,9 @@ def build():
         body = f"""<span class="tag">{html.escape(g['kicker'])}</span><h1>{html.escape(g['h1'])}</h1>{top}
 <p class="lead">{html.escape(g['intro'])}</p><img src="/img/{g['slug']}.png" alt="{html.escape(g['title'])}" width="400" style="border-radius:12px;max-width:100%">
 <h2>What to check before you buy</h2><dl class="how">{how}</dl>
-<h2>The picks</h2>{items}
+<h2>The picks</h2>{items}{extra}
 <p class="age">Last checked {day.strftime('%B %d, %Y')}. Availability can change.</p>"""
-        open(f"{ROOT}/guides/{g['slug']}.html", "w").write(page(g["title"], g["desc"], body, f"/guides/{g['slug']}.html", analytics=g["slug"] not in NO_CLARITY))
+        open(f"{ROOT}/guides/{g['slug']}.html", "w").write(page(g["title"], g["desc"], body, f"/guides/{g['slug']}.html", analytics=g["slug"] not in NO_CLARITY, disc=DISC_MULTI if g.get("extra") else DISC))
         cards.append(f"""<div class="card"><a href="/guides/{g['slug']}.html"><img src="/img/{g['slug']}.png" alt="{html.escape(g['h1'])}"><div><h3>{html.escape(g['h1'])}</h3><span class="age">{len(g['items'])} picks</span></div></a></div>""")
         # RSS feed for this board
         pub = day.strftime("%a, %d %b %Y 09:00:00 +0000")
