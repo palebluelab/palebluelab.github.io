@@ -1691,7 +1691,7 @@ def build():
 <p class="lead">Short, honest gift guides: telescopes, building kits and more, picked by age and interest.</p><div class="grid">{''.join(cards)}</div>"""
     open(f"{ROOT}/index.html", "w").write(page(f"{NAME} | Space and Science Gift Guides for Kids", "Gift guides for kids who love space and science: telescopes, solar system kits and STEM builds.", home, "/"))
     about = f"""<h1>About and disclosure</h1><p>{NAME} publishes gift guides for kids who love space and science.</p>
-<p><strong>Affiliate disclosure:</strong> {DISC} Links to Amazon on this site are affiliate links: if you buy through them we may earn a small commission at no extra cost to you. We do not show prices or star ratings, because they change; check the listing for current details.</p>
+<p><strong>Affiliate disclosure:</strong> {DISC} Links to Amazon and to other stores on this site may be affiliate links: if you buy through them we may earn a small commission, at no extra cost to you. We do not show prices or star ratings, because they change; check the listing for current details.</p>
 <p>We pick products from their own listings and only describe what the listing states.</p>"""
     open(f"{ROOT}/about.html", "w").write(page("About and disclosure | " + NAME, "About Pale Blue Lab and affiliate disclosure.", about, "/about.html"))
     privacy = f"""<h1>Privacy Policy</h1><p class="lead">Last updated: December 24, 2026</p>
