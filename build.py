@@ -1642,17 +1642,17 @@ def cover(g, path):
 
 # Our own KDP books, shown on the home page. Covers: img/books/<ASIN>.jpg (front covers, 680x880).
 BOOKS = [
-    ("B0HV88MXK4", "Dot-to-Dot for Kids", "4-8", "100 connect-the-dots puzzles in 2 levels, from 18 big dots up to 52.", "Connect the dots on Amazon"),
-    ("B0HXD19ZR9", "Dot Markers Activity Book", "2-4", "48 big-dot pages: numbers, shapes, colors and pictures.", "Get dotting on Amazon"),
-    ("B0HY33LZZ9", "Pencil Control Workbook", "3-5", "Practice pages with lines, curves, shapes, animal trails and numbers.", "Trace the trails on Amazon"),
-    ("B0HV83CF5F", "Scissor Skills Activity Book", "3-6", "50 cutting pages: lines, shapes and pictures.", "Start snipping on Amazon"),
-    ("B0HSWTM2L8", "Space Mazes for Kids", "4-8", "101 mazes from easy to hard, with an answer key.", "Enter the mazes on Amazon"),
-    ("B0HWTJTGB1", "Spot the Difference for Kids", "4-8", "66 picture puzzles with 396 differences to find.", "Start spotting on Amazon"),
-    ("B0HTFGMH7D", "How to Draw Space, Animals & More", "4-8", "50 drawings, each in 4 to 6 easy steps, with a practice page.", "Learn to draw on Amazon"),
-    ("B0HWBDK1FK", "Sudoku for Kids", "6-8", "120 puzzles: 4x4, 6x6 and 9x9 grids, with step-by-step rules.", "Try the grids on Amazon"),
-    ("B0HY3CDBGM", "Pirates, Dragons & Magic Word Search", "6-8", "72 large-print puzzles in 24 themes, with an answer key.", "Hunt for words on Amazon"),
-    ("B0HSGHVFZ7", "Space Adventure Activity Book", "6-10", "100 pages of mazes, word searches, coloring, quizzes and secret codes.", "Blast off on Amazon"),
-    ("B0HXVN434K", "Would You Rather for Kids", "8-12", "96 funny dilemmas with writing prompts and family vote tallies.", "Pick a side on Amazon"),
+    ("B0HV88MXK4", "Dot-to-Dot for Kids", "4-8", "100 connect-the-dots puzzles in 2 levels, from 18 big dots up to 52.", "See the dot-to-dot book on Amazon"),
+    ("B0HXD19ZR9", "Dot Markers Activity Book", "2-4", "48 big-dot pages: numbers, shapes, colors and pictures.", "See the dot markers book on Amazon"),
+    ("B0HY33LZZ9", "Pencil Control Workbook", "3-5", "Practice pages with lines, curves, shapes, animal trails and numbers.", "See the pencil control book on Amazon"),
+    ("B0HV83CF5F", "Scissor Skills Activity Book", "3-6", "50 cutting pages: lines, shapes and pictures.", "See the scissor skills book on Amazon"),
+    ("B0HSWTM2L8", "Space Mazes for Kids", "4-8", "101 mazes from easy to hard, with an answer key.", "See the space mazes book on Amazon"),
+    ("B0HWTJTGB1", "Spot the Difference for Kids", "4-8", "66 picture puzzles with 396 differences to find.", "See the spot the difference book on Amazon"),
+    ("B0HTFGMH7D", "How to Draw Space, Animals & More", "4-8", "50 drawings, each in 4 to 6 easy steps, with a practice page.", "See the how to draw book on Amazon"),
+    ("B0HWBDK1FK", "Sudoku for Kids", "6-8", "120 puzzles: 4x4, 6x6 and 9x9 grids, with step-by-step rules.", "See the sudoku book on Amazon"),
+    ("B0HY3CDBGM", "Pirates, Dragons & Magic Word Search", "6-8", "72 large-print puzzles in 24 themes, with an answer key.", "See the word search book on Amazon"),
+    ("B0HSGHVFZ7", "Space Adventure Activity Book", "6-10", "100 pages of mazes, word searches, coloring, quizzes and secret codes.", "See the space adventure book on Amazon"),
+    ("B0HXVN434K", "Would You Rather for Kids", "8-12", "96 funny dilemmas with writing prompts and family vote tallies.", "See the would you rather book on Amazon"),
 ]
 BOOKS_CSS = """<style>.books{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.books .card{display:flex;flex-direction:column}.books .card img{height:auto}.books .card div{padding:10px 12px 14px;display:flex;flex-direction:column;flex:1}.books .card h3{font-size:16px;line-height:1.3}.books .card p{font-size:14px;line-height:1.45;margin:0 0 12px}.books .card .btn{margin-top:auto;text-align:center;color:#1a1a1a;font-size:13px;line-height:1.35;padding:8px 6px;border-radius:18px;text-wrap:balance}@media(min-width:700px){.books{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}</style>"""
 
