@@ -1640,6 +1640,31 @@ def cover(g, path):
     d.text((70, 1440), "palebluelab.github.io", font=f(30), fill=(200, 212, 245))
     im.save(path, optimize=True)
 
+# Our own KDP books, shown on the home page. Covers: img/books/<ASIN>.jpg (front covers, 680x880).
+BOOKS = [
+    ("B0HV88MXK4", "Dot-to-Dot for Kids", "4-8", "100 connect-the-dots puzzles in 2 levels, from 18 big dots up to 52."),
+    ("B0HXD19ZR9", "Dot Markers Activity Book", "2-4", "48 big-dot pages: numbers, shapes, colors and pictures."),
+    ("B0HY33LZZ9", "Pencil Control Workbook", "3-5", "Practice pages with lines, curves, shapes, animal trails and numbers."),
+    ("B0HV83CF5F", "Scissor Skills Activity Book", "3-6", "50 cutting pages: lines, shapes and pictures."),
+    ("B0HSWTM2L8", "Space Mazes for Kids", "4-8", "101 mazes from easy to hard, with an answer key."),
+    ("B0HWTJTGB1", "Spot the Difference for Kids", "4-8", "66 picture puzzles with 396 differences to find."),
+    ("B0HTFGMH7D", "How to Draw Space, Animals & More", "4-8", "50 drawings, each in 4 to 6 easy steps, with a practice page."),
+    ("B0HWBDK1FK", "Sudoku for Kids", "6-8", "120 puzzles: 4x4, 6x6 and 9x9 grids, with step-by-step rules."),
+    ("B0HY3CDBGM", "Pirates, Dragons & Magic Word Search", "6-8", "72 large-print puzzles in 24 themes, with an answer key."),
+    ("B0HSGHVFZ7", "Space Adventure Activity Book", "6-10", "100 pages of mazes, word searches, coloring, quizzes and secret codes."),
+    ("B0HXVN434K", "Would You Rather for Kids", "8-12", "96 funny dilemmas with writing prompts and family vote tallies."),
+]
+BOOKS_CSS = """<style>.books{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.books .card{display:flex;flex-direction:column}.books .card img{height:auto}.books .card div{padding:10px 12px 14px;display:flex;flex-direction:column;flex:1}.books .card h3{font-size:16px;line-height:1.3}.books .card p{font-size:14px;line-height:1.45;margin:0 0 12px}.books .card .btn{margin-top:auto;text-align:center;color:#1a1a1a;font-size:13px;padding:8px 4px;white-space:nowrap}@media(min-width:700px){.books{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}</style>"""
+
+def books_section():
+    cards = []
+    for asin, title, ages, line in BOOKS:
+        if not os.path.exists(f"{ROOT}/img/books/{asin}.jpg"):
+            raise SystemExit(f"missing book cover: img/books/{asin}.jpg")
+        t = html.escape(title)
+        cards.append(f"""<div class="card"><img src="/img/books/{asin}.jpg" alt="{t}: book cover" width="680" height="880" loading="lazy"><div><h3>{t}</h3><span class="age">Ages {ages}</span><p>{html.escape(line)}</p><a class="btn" href="{link(asin)}" rel="nofollow sponsored noopener" target="_blank">See it on Amazon</a></div></div>""")
+    return f"""<section id="books"><h2>Our books</h2><p>Activity books we made ourselves, printed by Amazon. Each one opens on its Amazon page. We earn a royalty when a copy is sold.</p><div class="grid books">{''.join(cards)}</div></section>"""
+
 def build():
     os.makedirs(f"{ROOT}/guides", exist_ok=True)
     os.makedirs(f"{ROOT}/img", exist_ok=True)
@@ -1688,9 +1713,11 @@ def build():
 <item><title>{html.escape(ftitle)}</title><link>{SITE}/guides/{g['slug']}.html</link><guid isPermaLink="true">{SITE}/guides/{g['slug']}.html</guid><pubDate>{pub}</pubDate>
 <description>{html.escape(fdesc)}</description><enclosure url="{SITE}/img/{g['slug']}.png" type="image/png" length="{os.path.getsize(f"{ROOT}/img/{g['slug']}.png")}"/><media:content url="{SITE}/img/{g['slug']}.png" type="image/png" medium="image" width="1000" height="1500"/></item></channel></rss>"""
         open(f"{ROOT}/feeds/{g['slug']}.xml", "w").write(feed)
-    home = f"""<span class="tag">SPACE AND SCIENCE GIFTS</span><h1>Gift ideas for kids who love space and science</h1>
-<p class="lead">Short, honest gift guides: telescopes, building kits and more, picked by age and interest.</p><div class="grid">{''.join(cards)}</div>"""
-    open(f"{ROOT}/index.html", "w").write(page(f"{NAME} | Space and Science Gift Guides for Kids", "Gift guides for kids who love space and science: telescopes, solar system kits and STEM builds.", home, "/"))
+    home = f"""<span class="tag">SPACE AND SCIENCE GIFTS</span><h1>Gift ideas for kids who love space and science</h1><p><a class="btn" href="/free-puzzles.html">Free: 5 puzzle pages to print</a></p>
+<p class="lead">Short, honest gift guides: telescopes, building kits and more, picked by age and interest.</p>
+{books_section()}
+<h2>Gift guides</h2><div class="grid">{''.join(cards)}</div>"""
+    open(f"{ROOT}/index.html", "w").write(page(f"{NAME} | Space and Science Gift Guides for Kids", "Gift guides for kids who love space and science: telescopes, solar system kits and STEM builds.", home, "/", extra_head=BOOKS_CSS))
     about = f"""<h1>About and disclosure</h1><p>{NAME} publishes gift guides for kids who love space and science.</p>
 <p><strong>Affiliate disclosure:</strong> {DISC} Links to Amazon and to other stores on this site may be affiliate links: if you buy through them we may earn a small commission, at no extra cost to you. We do not show prices or star ratings, because they change; check the listing for current details.</p>
 <p>We pick products from their own listings and only describe what the listing states.</p>"""
@@ -1716,7 +1743,7 @@ b.onclick=function(){{if(s.getItem('noclarity'))s.removeItem('noclarity');else s
     open(f"{ROOT}/430743f64292d5ba6c4d0823e28818db.txt", "w").write("430743f64292d5ba6c4d0823e28818db")
     open(f"{ROOT}/googleb523e8afeea8a67e.html", "w").write("google-site-verification: googleb523e8afeea8a67e.html")
     open(f"{ROOT}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-    urls = ["/", "/about.html", "/privacy.html"] + [f"/guides/{g['slug']}.html" for g in GUIDES]
+    urls = ["/", "/free-puzzles.html", "/about.html", "/privacy.html"] + [f"/guides/{g['slug']}.html" for g in GUIDES]
     open(f"{ROOT}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc></url>" for u in urls) + "</urlset>")
     open(f"{ROOT}/.nojekyll", "w").write("")
 
