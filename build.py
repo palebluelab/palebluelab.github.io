@@ -1642,28 +1642,53 @@ def cover(g, path):
 
 # Our own KDP books, shown on the home page. Covers: img/books/<ASIN>.jpg (front covers, 680x880).
 BOOKS = [
-    ("B0HV88MXK4", "Dot-to-Dot for Kids", "4-8", "100 connect-the-dots puzzles in 2 levels, from 18 big dots up to 52."),
-    ("B0HXD19ZR9", "Dot Markers Activity Book", "2-4", "48 big-dot pages: numbers, shapes, colors and pictures."),
-    ("B0HY33LZZ9", "Pencil Control Workbook", "3-5", "Practice pages with lines, curves, shapes, animal trails and numbers."),
-    ("B0HV83CF5F", "Scissor Skills Activity Book", "3-6", "50 cutting pages: lines, shapes and pictures."),
-    ("B0HSWTM2L8", "Space Mazes for Kids", "4-8", "101 mazes from easy to hard, with an answer key."),
-    ("B0HWTJTGB1", "Spot the Difference for Kids", "4-8", "66 picture puzzles with 396 differences to find."),
-    ("B0HTFGMH7D", "How to Draw Space, Animals & More", "4-8", "50 drawings, each in 4 to 6 easy steps, with a practice page."),
-    ("B0HWBDK1FK", "Sudoku for Kids", "6-8", "120 puzzles: 4x4, 6x6 and 9x9 grids, with step-by-step rules."),
-    ("B0HY3CDBGM", "Pirates, Dragons & Magic Word Search", "6-8", "72 large-print puzzles in 24 themes, with an answer key."),
-    ("B0HSGHVFZ7", "Space Adventure Activity Book", "6-10", "100 pages of mazes, word searches, coloring, quizzes and secret codes."),
-    ("B0HXVN434K", "Would You Rather for Kids", "8-12", "96 funny dilemmas with writing prompts and family vote tallies."),
+    ("B0HV88MXK4", "Dot-to-Dot for Kids", "4-8", "100 connect-the-dots puzzles in 2 levels, from 18 big dots up to 52.", "See the dot-to-dot book on Amazon"),
+    ("B0HXD19ZR9", "Dot Markers Activity Book", "2-4", "48 big-dot pages: numbers, shapes, colors and pictures.", "See the dot markers book on Amazon"),
+    ("B0HY33LZZ9", "Pencil Control Workbook", "3-5", "Practice pages with lines, curves, shapes, animal trails and numbers.", "See the pencil control book on Amazon"),
+    ("B0HV83CF5F", "Scissor Skills Activity Book", "3-6", "50 cutting pages: lines, shapes and pictures.", "See the scissor skills book on Amazon"),
+    ("B0HSWTM2L8", "Space Mazes for Kids", "4-8", "101 mazes from easy to hard, with an answer key.", "See the space mazes book on Amazon"),
+    ("B0HWTJTGB1", "Spot the Difference for Kids", "4-8", "66 picture puzzles with 396 differences to find.", "See the spot the difference book on Amazon"),
+    ("B0HTFGMH7D", "How to Draw Space, Animals & More", "4-8", "50 drawings, each in 4 to 6 easy steps, with a practice page.", "See the how to draw book on Amazon"),
+    ("B0HWBDK1FK", "Sudoku for Kids", "6-8", "120 puzzles: 4x4, 6x6 and 9x9 grids, with step-by-step rules.", "See the sudoku book on Amazon"),
+    ("B0HY3CDBGM", "Pirates, Dragons & Magic Word Search", "6-8", "72 large-print puzzles in 24 themes, with an answer key.", "See the word search book on Amazon"),
+    ("B0HSGHVFZ7", "Space Adventure Activity Book", "6-10", "100 pages of mazes, word searches, coloring, quizzes and secret codes.", "See the space adventure book on Amazon"),
+    ("B0HXVN434K", "Would You Rather for Kids", "8-12", "96 funny dilemmas with writing prompts and family vote tallies.", "See the would you rather book on Amazon"),
 ]
-BOOKS_CSS = """<style>.books{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.books .card{display:flex;flex-direction:column}.books .card img{height:auto}.books .card div{padding:10px 12px 14px;display:flex;flex-direction:column;flex:1}.books .card h3{font-size:16px;line-height:1.3}.books .card p{font-size:14px;line-height:1.45;margin:0 0 12px}.books .card .btn{margin-top:auto;text-align:center;color:#1a1a1a;font-size:13px;padding:8px 4px;white-space:nowrap}@media(min-width:700px){.books{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}</style>"""
+BOOKS_CSS = """<style>.books{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.books .card{display:flex;flex-direction:column}.books .card img{height:auto}.books .card div{padding:10px 12px 14px;display:flex;flex-direction:column;flex:1}.books .card h3{font-size:16px;line-height:1.3}.books .card p{font-size:14px;line-height:1.45;margin:0 0 12px}.books .card .btn{margin-top:auto;text-align:center;color:#1a1a1a;font-size:13px;line-height:1.35;padding:8px 6px;border-radius:18px;text-wrap:balance}@media(min-width:700px){.books{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}</style>"""
 
 def books_section():
     cards = []
-    for asin, title, ages, line in BOOKS:
+    for asin, title, ages, line, button in BOOKS:
         if not os.path.exists(f"{ROOT}/img/books/{asin}.jpg"):
             raise SystemExit(f"missing book cover: img/books/{asin}.jpg")
         t = html.escape(title)
-        cards.append(f"""<div class="card"><img src="/img/books/{asin}.jpg" alt="{t}: book cover" width="680" height="880" loading="lazy"><div><h3>{t}</h3><span class="age">Ages {ages}</span><p>{html.escape(line)}</p><a class="btn" href="{link(asin)}" rel="nofollow sponsored noopener" target="_blank">See it on Amazon</a></div></div>""")
+        cards.append(f"""<div class="card"><img src="/img/books/{asin}.jpg" alt="{t}: book cover" width="680" height="880" loading="lazy"><div><h3>{t}</h3><span class="age">Ages {ages}</span><p>{html.escape(line)}</p><a class="btn" href="{link(asin)}" rel="nofollow sponsored noopener" target="_blank">{button}</a></div></div>""")
     return f"""<section id="books"><h2>Our books</h2><p>Activity books we made ourselves, printed by Amazon. Each one opens on its Amazon page. We earn a royalty when a copy is sold.</p><div class="grid books">{''.join(cards)}</div></section>"""
+
+# free-puzzles.html is hand written; the build keeps these two blocks in it, between their markers.
+# Pictures are crops of real pages from our books (img/teasers/). Every number must match the book.
+TEASERS = [  # image, width, height, alt, question, note, ASIN, button
+    ("dot-to-dot", "An unfinished dot-to-dot page with dots numbered 1 to 46", "What will the dots turn into?", "46 dots. Join them in order to find out.", "B0HV88MXK4", "See the dot-to-dot book on Amazon"),
+    ("secret-code", "A secret code page: a letter key and rows of numbers with empty boxes", "Can your child crack this code?", "Each number is a letter. The message is a space fact.", "B0HSGHVFZ7", "See the space book on Amazon"),
+    ("spot-the-difference", "Two space pictures with rockets, moons and a sun that look almost the same", "How many differences can you find?", "There are 5 in this puzzle. Compare the two pictures.", "B0HWTJTGB1", "See the spot the difference book on Amazon"),
+]
+PUZZLE_DISC = DISC + " The book links on this page are affiliate links to our own books, so we also earn a royalty when a copy is sold."
+
+def fill(page_html, name, block):
+    a, b = f"<!--{name}-->", f"<!--/{name}-->"
+    head, rest = page_html.split(a, 1)
+    return head + a + block + b + rest.split(b, 1)[1]
+
+def puzzle_teasers():
+    cards = []
+    for img, alt, question, note, asin, button in TEASERS:
+        w, h = Image.open(f"{ROOT}/img/teasers/{img}.png").size
+        cards.append(f"""<section class="item"><h3>{question}</h3><img src="/img/teasers/{img}.png" alt="{alt}" width="{w}" height="{h}" loading="lazy" style="display:block;width:100%;max-width:520px;height:auto;margin:12px auto"><p>{note}</p><a class="btn" style="color:#1a1a1a" href="{link(asin)}" rel="nofollow sponsored noopener" target="_blank">{button}</a></section>""")
+    path = f"{ROOT}/free-puzzles.html"
+    text = open(path).read()
+    text = fill(text, "disclosure", f'<div class="disc"><div class="w">{PUZZLE_DISC}</div></div>')
+    text = fill(text, "teasers", "<h2>Try a page from our books</h2>" + "".join(cards))
+    open(path, "w").write(text)
 
 def build():
     os.makedirs(f"{ROOT}/guides", exist_ok=True)
@@ -1746,6 +1771,7 @@ b.onclick=function(){{if(s.getItem('noclarity'))s.removeItem('noclarity');else s
     urls = ["/", "/free-puzzles.html", "/about.html", "/privacy.html"] + [f"/guides/{g['slug']}.html" for g in GUIDES]
     open(f"{ROOT}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc></url>" for u in urls) + "</urlset>")
     open(f"{ROOT}/.nojekyll", "w").write("")
+    puzzle_teasers()
 
 if __name__ == "__main__":
     build(); print("built")
